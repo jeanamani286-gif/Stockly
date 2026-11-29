@@ -1,0 +1,4 @@
+# Secrets et fichiers locaux : jamais dans Git
+config/config.php
+logs/
+sql/utilisateur.sql
