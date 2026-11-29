@@ -37,6 +37,9 @@ function attendre_erreur($fonction, $classe = 'Throwable')
 /** Exécute un fichier SQL instruction par instruction (sans les commentaires). */
 function executer_sql($pdo, $fichier)
 {
+    if (!is_file($fichier)) {
+        throw new RuntimeException('Fichier SQL introuvable : ' . basename($fichier));
+    }
     $contenu = file_get_contents($fichier);
     $sansCommentaires = preg_replace('/--.*$/m', '', $contenu);
     foreach (explode(';', $sansCommentaires) as $instruction) {
