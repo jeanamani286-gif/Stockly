@@ -97,8 +97,8 @@ Architecture en trois couches : navigateur, backend PHP, base MySQL.
 |---|---|
 | Interface | HTML, CSS, Bootstrap, JavaScript |
 | Backend | PHP (PDO, requêtes préparées, sessions) |
-| Données | MySQL / MariaDB |
-| Développement | XAMPP, Git |
+| Données | MySQL 8.0.16 ou plus |
+| Développement | WAMP, Git |
 | Hébergement | VM Linux, Apache ou Nginx, HTTPS |
 
 Python et Flask (API d'analyse sur `127.0.0.1:5000`) sont une extension pour F-25 à F-27. Ils ne sont pas dans le MVP.
@@ -106,24 +106,109 @@ Python et Flask (API d'analyse sur `127.0.0.1:5000`) sont une extension pour F-2
 Exigences non fonctionnelles :
 
 - **Sécurité** : mots de passe hachés, sessions `httponly` et `SameSite`, validation côté serveur.
-- **Secrets** : identifiants hors Git, dans `php/config.php` (modèle fourni : `php/config.example.php`).
+- **Secrets** : identifiants hors Git, dans `config/config.php` (modèle fourni : `config/config.example.php`).
 - **Intégrité** : transactions SQL, contraintes `CHECK` et clés étrangères, index sur `ventes(date_vente)` et `lignes_vente(variante_id)`.
 - **Performance** : réponse sous 2 secondes pour les opérations courantes (à mesurer).
 - **Journaux** : journal applicatif et journaux du serveur web.
 
-## Installation
+## Installation sur un PC Windows (développement)
 
-> À compléter une fois le déploiement sur la VM validé.
+Prérequis : Git, WAMP (MySQL 8.0.16 ou plus, démarré) et PHP 8.2 ou plus en ligne de commande, avec
+`pdo_mysql` et `mbstring`.
 
-```bash
+Les commandes sont à lancer dans PowerShell. Le chemin de `mysql.exe` dépend de la version de MySQL
+installée. Si `root` a un mot de passe, ajouter `-p` après `-u root`.
+
+**1. Récupérer le projet**
+
+```powershell
 git clone <url-du-depot> stockly
 cd stockly
-cp php/config.example.php php/config.php   # puis renseigner les identifiants
 ```
 
-Importer ensuite `sql/schema.sql` dans MySQL, avec un utilisateur dédié aux droits minimaux.
+**2. Créer la base et importer le schéma et les données de démonstration** (une seule fois)
+
+```powershell
+$mysql = "C:\wamp64\bin\mysql\mysql9.1.0\bin\mysql.exe"
+& $mysql -u root -e "CREATE DATABASE boutique CHARACTER SET utf8mb4"
+& $mysql -u root --default-character-set=utf8mb4 boutique -e "source sql/schema.sql"
+& $mysql -u root --default-character-set=utf8mb4 boutique -e "source sql/seed.sql"
+```
+
+**3. Créer l'utilisateur MySQL de l'application**
+
+```powershell
+Copy-Item sql/utilisateur.example.sql sql/utilisateur.sql
+```
+
+Dans `sql/utilisateur.sql`, remplacer `CHANGE_MOI` par un mot de passe, puis :
+
+```powershell
+& $mysql -u root -e "source sql/utilisateur.sql"
+```
+
+**4. Configurer l'application**
+
+```powershell
+Copy-Item config/config.example.php config/config.php
+```
+
+Dans `config/config.php`, mettre le même mot de passe dans `db_pass`.
+
+Ne jamais écrire de mot de passe dans les fichiers `.example` : eux seuls sont envoyés sur GitHub.
+
+**5. Créer le premier compte, puis lancer le site**
+
+```powershell
+php bin/creer_compte.php
+```
+
+```powershell
+php -S localhost:8000 -t public
+```
+
+Le site est sur http://localhost:8000.
+
+## Installation sur le serveur Linux
+
+> Prérequis fixés par le développement, à valider sur la VM.
+
+- Ubuntu Server 24.04 LTS, Apache, PHP 8.2 ou plus avec `pdo_mysql` et `mbstring`, MySQL 8.0.16 ou
+  plus.
+- HTTPS, avec redirection depuis HTTP.
+- La racine web est le dossier `public/` : aucun autre dossier ne doit être accessible.
+- Le dossier `logs/` est accessible en écriture au serveur web (`www-data`).
+- `config/config.php` est créé directement sur le serveur, sans le bloc `test`.
+- La base n'est accessible que depuis la VM, avec l'utilisateur aux droits limités.
+- Les postes clients ont accès à Internet (Bootstrap est chargé par CDN).
+
+Depuis le dossier du projet :
+
+```bash
+sudo mysql -e "CREATE DATABASE boutique CHARACTER SET utf8mb4"
+sudo mysql --default-character-set=utf8mb4 boutique < sql/schema.sql
+sudo mysql --default-character-set=utf8mb4 boutique < sql/seed.sql
+cp sql/utilisateur.example.sql sql/utilisateur.sql   # remplacer CHANGE_MOI
+sudo mysql < sql/utilisateur.sql
+cp config/config.example.php config/config.php       # même mot de passe
+sudo mkdir -p logs && sudo chown www-data:www-data logs
+php bin/creer_compte.php
+```
 
 ## Tests
+
+Les tests automatiques utilisent la base `boutique_test`, créée au besoin, dont les tables sont
+supprimées à chaque lancement. Ajouter le bloc `test` dans `config/config.php` (voir le modèle),
+puis :
+
+```powershell
+php tests/run.php
+```
+
+Les pages se vérifient à la main avec [tests/PAGES.md](tests/PAGES.md), les API avec
+[tests/API.md](tests/API.md).
+
+### Cahier de recette
 
 Le cahier de recette compte 28 tests. Chacun est joué sur un jeu de données fictives (une dizaine de produits, trois comptes, quelques ventes et une commande).
 
@@ -169,12 +254,12 @@ Chaque fonctionnalité est reliée à ses règles, ses tests, son code et son in
 
 | Exig. | Règles | Tests | Code | Infra |
 |---|---|---|---|---|
-| F-01 | RM-12, RM-16 | T-01, T-02 | `bootstrap.php` (login), page de connexion | HTTPS (T-27) |
+| F-01 | RM-12, RM-16 | T-01, T-02 | `src/auth.php`, `public/login.php` | HTTPS (T-27) |
 | F-02 | RM-09, RM-12 | T-03, T-04 | Module comptes, table `utilisateurs` | Utilisateur MySQL dédié |
-| F-03 | RM-12 | T-04, T-20 | `require_perm()`, tables `roles` et `permissions` | — |
-| F-12 | RM-02, RM-03, RM-06, RM-08 | T-09 à T-13 | `sales_create.php`, tables `ventes`, `lignes_vente`, `paiements` | — |
-| F-16 | RM-05 | T-16, T-17, T-18 | `purchase_receive.php`, table `receptions` | — |
-| F-23 | RM-16 | T-02, T-22 | Fonction de journal | Journaux du serveur web |
+| F-03 | RM-12 | T-04, T-20 | `exiger_permission()`, tables `roles` et `permissions` | — |
+| F-12 | RM-02, RM-03, RM-06, RM-08 | T-09 à T-13 | `public/api/sales_create.php`, tables `ventes`, `lignes_vente`, `paiements` | — |
+| F-16 | RM-05 | T-16, T-17, T-18 | `public/api/purchase_receive.php`, table `receptions` | — |
+| F-23 | RM-16 | T-02, T-22 | `src/journal.php` | Journaux du serveur web |
 | F-24 | — | T-24 | `manifest` et service worker | HTTPS |
 | Infra | — | T-27, T-28 | — | VM, certificat, sauvegarde |
 

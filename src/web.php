@@ -15,8 +15,20 @@ function rediriger($url)
     exit;
 }
 
+function repondre_json($code, $donnees)
+{
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($donnees, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// Les fichiers de public/api/ définissent REPONSE_JSON : leurs erreurs sortent en JSON.
 function page_erreur($code, $message)
 {
+    if (defined('REPONSE_JSON')) {
+        repondre_json($code, ['erreur' => $message]);
+    }
     http_response_code($code);
     $titre = 'Erreur';
     require __DIR__ . '/vues/entete.php';
@@ -58,6 +70,9 @@ function exiger_connexion()
 {
     $utilisateur = utilisateur_courant(db());
     if ($utilisateur === null) {
+        if (defined('REPONSE_JSON')) {
+            page_erreur(401, 'Non authentifié.');
+        }
         rediriger('login.php');
     }
     return $utilisateur;
