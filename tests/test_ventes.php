@@ -55,3 +55,22 @@ egal(1, nombre($pdo, 'SELECT COUNT(*) FROM ventes'), 'ventes après paiement en 
 $pdo->exec('UPDATE produits SET prix_vente = 12 WHERE id = 1');
 $ligne = $pdo->query("SELECT prix_unitaire FROM lignes_vente WHERE vente_id = {$vente['vente_id']}")->fetchColumn();
 egal(10.0, (float) $ligne, 'prix figé sur la ligne (T-13) :');
+
+// Taux de taxe : entre 0 et 100 %, sinon refusé.
+attendre_erreur(function () use ($pdo) {
+    enregistrer_vente($pdo, 1, 'carte', 150, [['variante_id' => 1, 'quantite' => 1]]);
+}, 'DomainException');
+egal(7, stock($pdo, 1), 'stock après taux refusé :');
+
+// T-19 : un vendeur ne voit que ses ventes ; sans filtre (responsable), toutes les ventes (RM-07, F-13).
+$pdo->exec("INSERT INTO utilisateurs (id, nom, email, mot_de_passe, role_id) VALUES (2, 'Denis', 'denis@test.test', 'x', 3)");
+$venteDenis = enregistrer_vente($pdo, 2, 'carte', 0, [['variante_id' => 1, 'quantite' => 1]]);
+egal(1, count(lister_ventes($pdo, 1)), 'ventes de Chloé :');
+egal(1, count(lister_ventes($pdo, 2)), 'ventes de Denis :');
+egal(2, count(lister_ventes($pdo)), 'toutes les ventes (responsable) :');
+egal([$venteDenis['vente_id'], $vente['vente_id']], array_column(lister_ventes($pdo), 'id'), 'plus récente en premier :');
+egal('Denis', lister_ventes($pdo, 2)[0]['vendeur'], 'nom du vendeur affiché :');
+egal('carte', lister_ventes($pdo, 2)[0]['mode'], 'mode de paiement affiché :');
+egal(2, count(lister_ventes($pdo, null, 100, date('Y-m-d'))), 'filtre par jour (aujourd\'hui, les deux ventes) :');
+egal(0, count(lister_ventes($pdo, null, 100, '2000-01-01')), 'filtre par jour (passé) :');
+egal(2, count(lister_ventes($pdo, null, 100, '2026-13-45')), 'date invalide ignorée (pas de filtre) :');

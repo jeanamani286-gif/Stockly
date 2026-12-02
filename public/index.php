@@ -6,7 +6,7 @@ $pdo = db();
 
 // Rubrique => [permission requise, page]. Une page vide veut dire « pas encore construite ».
 $rubriques = [
-    'Ventes' => ['sales.create', ''],
+    'Ventes' => ['sales.create', 'ventes.php'],
     'Produits' => ['products.manage', 'produits.php'],
     'Stocks' => ['stock.manage', 'stock.php'],
     'Fournisseurs' => ['purchases.manage', ''],

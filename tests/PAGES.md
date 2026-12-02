@@ -49,3 +49,18 @@ MySQL est démarré.
 | 27 | Variante au seuil du produit (ex. 5 pour un seuil de 5) | Badge « Stock faible » dans les alertes | T-23 | |
 | 28 | Connecté en vendeur, ouvrir `/stock.php` | Page « Accès refusé » (403) | RM-12 | |
 | 29 | Rechercher par référence en minuscules | La liste est filtrée, les alertes restent complètes | | |
+
+## Vente et historique (vendeur)
+
+| N° | Action | Résultat attendu | Test du cahier | OK / KO |
+|---|---|---|---|---|
+| 30 | Accueil du vendeur : cliquer sur « Ventes » | La page de saisie s'ouvre, seuls les produits en stock sont listés | | |
+| 31 | Choisir un article, quantité `100`, « Ajouter » | « Stock insuffisant », aucune ligne ajoutée | T-10 | |
+| 32 | Ajouter deux fois le même article (2 puis 3) | Une seule ligne de 5 unités | T-11 (cumul) | |
+| 33 | Quantité `0` ou vide, « Ajouter » | « Quantité invalide », aucune ligne | | |
+| 34 | « Valider la vente » avec une ligne de 2 unités, paiement carte | « Vente n° … enregistrée », stock diminué de 2 dans la liste | T-09 | |
+| 35 | Valider sans ligne | « La vente est vide » | | |
+| 36 | Ouvrir « Historique des ventes » | Seules les ventes du vendeur, avec le détail des lignes | T-19 | |
+| 37 | Connecté avec un autre vendeur, ouvrir l'historique | Les ventes du premier vendeur n'apparaissent pas | T-19 | |
+| 38 | Connecté en responsable, ouvrir l'historique | Toutes les ventes, filtre par jour possible | F-13 | |
+| 39 | Déconnecter le vendeur dans un autre onglet, puis valider une vente | « Votre session a expiré », rien n'est enregistré | | |
