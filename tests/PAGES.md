@@ -10,10 +10,28 @@ MySQL est démarré.
 | N° | Action | Résultat attendu | Test du cahier | OK / KO |
 |---|---|---|---|---|
 | 1 | Ouvrir `/index.php` sans être connecté | Retour à la page de connexion | | |
-| 2 | Se connecter avec chaque rôle | Nom et rôle affichés | T-01 | |
+| 2 | Cliquer sur le profil du compte, puis se connecter, pour chaque rôle | Nom et rôle affichés | T-01 | |
+| 2 bis | Cliquer sur « Vendeur » puis se connecter avec un compte administrateur | « Ce compte n'est pas un compte vendeur », pas connecté | T-01 | |
 | 3 | Regarder l'accueil du vendeur | Seule la rubrique « Ventes » | T-04 (en partie) | |
 | 4 | Saisir un mauvais mot de passe | « Identifiants incorrects » | T-02 | |
 | 5 | Ouvrir `logs/app.log` | Ligne `connexion_echec`, aucun mot de passe | T-02, T-22 (en partie) | |
 | 6 | Désactiver un compte (`UPDATE utilisateurs SET actif = 0 WHERE email = '...'`), puis se connecter | « Identifiants incorrects » | T-03 | |
 | 7 | Se déconnecter, puis ouvrir `/index.php` | Retour à la page de connexion | | |
 | 8 | Arrêter MySQL, puis recharger la connexion | « Une erreur est survenue », rien de technique | | |
+
+## Produits et catégories (responsable ou administrateur)
+
+| N° | Action | Résultat attendu | Test du cahier | OK / KO |
+|---|---|---|---|---|
+| 9 | Accueil du responsable : cliquer sur « Produits » | La liste des produits s'ouvre | | |
+| 10 | Connecté en vendeur, ouvrir `/produits.php`, `/produit.php?id=1` et `/categories.php` | Page « Accès refusé » (403) | T-20 | |
+| 11 | Catégories : créer « Textile », puis « textile » | La première est créée, la seconde est refusée (« existe déjà ») | | |
+| 12 | Créer le produit `REF-001`, prix d'achat `4,50`, prix de vente `12` | La fiche s'ouvre, une variante « Standard » est à 0 | | |
+| 13 | Créer un autre produit avec la référence `REF-001` (ou `ref-001`) | « Cette référence existe déjà », la saisie est conservée | T-05 | |
+| 14 | Créer un produit avec un prix de vente `-3` ou `abc` | Message d'erreur, aucun produit ajouté | T-06 | |
+| 15 | Créer un produit nommé `<b>test</b>` | Le nom s'affiche tel quel, sans mise en gras | | |
+| 16 | Chercher par nom, par référence (en minuscules), puis `%` | Les deux premières trouvent le produit, `%` ne trouve rien | T-07 | |
+| 17 | Sur la fiche : changer le nom et le prix, puis enregistrer | Les nouvelles valeurs sont affichées | | |
+| 18 | Sur la fiche : ajouter la variante « Taille M », puis « taille m » | La première est ajoutée (stock 0), la seconde est refusée | T-08 (en partie) | |
+| 19 | Sur la fiche : désactiver le produit | Badge « Désactivé » sur la fiche et dans la liste, produit conservé | RM-11 | |
+| 20 | Ouvrir `/produit.php?id=999` | « Produit introuvable » (404) | | |

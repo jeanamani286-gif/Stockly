@@ -4,13 +4,14 @@ require dirname(__DIR__) . '/src/web.php';
 $utilisateur = exiger_connexion();
 $pdo = db();
 
+// Rubrique => [permission requise, page]. Une page vide veut dire « pas encore construite ».
 $rubriques = [
-    'Ventes' => 'sales.create',
-    'Produits' => 'products.manage',
-    'Stocks' => 'stock.manage',
-    'Fournisseurs' => 'purchases.manage',
-    'Statistiques' => 'stats.view',
-    'Comptes' => 'users.manage',
+    'Ventes' => ['sales.create', ''],
+    'Produits' => ['products.manage', 'produits.php'],
+    'Stocks' => ['stock.manage', ''],
+    'Fournisseurs' => ['purchases.manage', ''],
+    'Statistiques' => ['stats.view', ''],
+    'Comptes' => ['users.manage', ''],
 ];
 
 $titre = 'Accueil';
@@ -28,12 +29,19 @@ require dirname(__DIR__) . '/src/vues/entete.php';
 </div>
 
 <ul class="list-group">
-  <?php foreach ($rubriques as $nom => $permission): ?>
+  <?php foreach ($rubriques as $nom => [$permission, $page]): ?>
     <?php if (a_permission($pdo, $utilisateur, $permission)): ?>
-      <li class="list-group-item d-flex justify-content-between">
-        <span><?= e($nom) ?></span>
-        <span class="text-muted">bientôt</span>
-      </li>
+      <?php if ($page !== ''): ?>
+        <a class="list-group-item list-group-item-action d-flex justify-content-between" href="<?= e($page) ?>">
+          <span><?= e($nom) ?></span>
+          <span class="text-muted">&rsaquo;</span>
+        </a>
+      <?php else: ?>
+        <li class="list-group-item d-flex justify-content-between">
+          <span><?= e($nom) ?></span>
+          <span class="text-muted">bientôt</span>
+        </li>
+      <?php endif; ?>
     <?php endif; ?>
   <?php endforeach; ?>
 </ul>

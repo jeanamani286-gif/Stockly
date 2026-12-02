@@ -15,6 +15,26 @@ function rediriger($url)
     exit;
 }
 
+// Valeur d'un champ en texte ; vide si absent ou si ce n'est pas un texte ou un nombre
+// (par exemple un tableau envoyé à la place d'une saisie).
+function champ($donnees, $cle)
+{
+    return is_scalar($donnees[$cle] ?? null) ? (string) $donnees[$cle] : '';
+}
+
+// Message affiché une seule fois, sur la page suivante.
+function poser_message($texte)
+{
+    $_SESSION['message'] = $texte;
+}
+
+function prendre_message()
+{
+    $texte = $_SESSION['message'] ?? '';
+    unset($_SESSION['message']);
+    return $texte;
+}
+
 function repondre_json($code, $donnees)
 {
     http_response_code($code);
