@@ -1,0 +1,57 @@
+<?php
+// Vente : stock, cumul par variante, paiement, prix figés (T-09 à T-13).
+require_once __DIR__ . '/outils.php';
+require_once dirname(__DIR__) . '/src/ventes.php';
+
+$pdo = base_test();
+recreer_base($pdo);
+$pdo->exec("INSERT INTO utilisateurs (id, nom, email, mot_de_passe, role_id) VALUES (1, 'Chloé', 'chloe@test.test', 'x', 3)");
+$pdo->exec("INSERT INTO produits (id, reference, nom, prix_achat, prix_vente) VALUES (1, 'REF-001', 'Produit', 5, 10)");
+$pdo->exec("INSERT INTO variantes (id, produit_id, libelle, quantite) VALUES (1, 1, 'Standard', 10), (2, 1, 'Grand', 2), (3, 1, 'Petit', 3)");
+
+function stock($pdo, $variante)
+{
+    return (int) $pdo->query("SELECT quantite FROM variantes WHERE id = $variante")->fetchColumn();
+}
+
+function nombre($pdo, $sql)
+{
+    return (int) $pdo->query($sql)->fetchColumn();
+}
+
+// T-09 : une vente de 3 sur un stock de 10.
+$vente = enregistrer_vente($pdo, 1, 'especes', 20, [['variante_id' => 1, 'quantite' => 3]]);
+egal(7, stock($pdo, 1), 'stock après la vente :');
+egal(1, nombre($pdo, 'SELECT COUNT(*) FROM paiements'), 'paiements :');
+egal(1, nombre($pdo, 'SELECT COUNT(*) FROM mouvements_stock'), 'mouvements :');
+egal(36.0, round($vente['total_ttc'], 2), 'total TTC (3 × 10 € + 20 %) :');
+
+// T-10 : une vente de 3 sur un stock de 2 est refusée.
+attendre_erreur(function () use ($pdo) {
+    enregistrer_vente($pdo, 1, 'carte', 0, [['variante_id' => 2, 'quantite' => 3]]);
+}, 'DomainException');
+egal(2, stock($pdo, 2), 'stock refusé (T-10) :');
+
+// T-11 : deux lignes de 2 sur la même variante (stock 3) : le cumul 4 dépasse le stock.
+attendre_erreur(function () use ($pdo) {
+    enregistrer_vente($pdo, 1, 'carte', 0, [
+        ['variante_id' => 3, 'quantite' => 2],
+        ['variante_id' => 3, 'quantite' => 2],
+    ]);
+}, 'DomainException');
+egal(3, stock($pdo, 3), 'stock après cumul refusé (T-11) :');
+egal(1, nombre($pdo, 'SELECT COUNT(*) FROM ventes'), 'ventes après les refus :');
+
+// T-12 : le paiement échoue : rien n'est enregistré, stock inchangé.
+$pdo->exec('RENAME TABLE paiements TO paiements_absente');
+attendre_erreur(function () use ($pdo) {
+    enregistrer_vente($pdo, 1, 'carte', 0, [['variante_id' => 1, 'quantite' => 1]]);
+}, 'Throwable');
+$pdo->exec('RENAME TABLE paiements_absente TO paiements');
+egal(7, stock($pdo, 1), 'stock après paiement en échec (T-12) :');
+egal(1, nombre($pdo, 'SELECT COUNT(*) FROM ventes'), 'ventes après paiement en échec :');
+
+// T-13 : un changement de prix n'modifie pas une vente déjà faite.
+$pdo->exec('UPDATE produits SET prix_vente = 12 WHERE id = 1');
+$ligne = $pdo->query("SELECT prix_unitaire FROM lignes_vente WHERE vente_id = {$vente['vente_id']}")->fetchColumn();
+egal(10.0, (float) $ligne, 'prix figé sur la ligne (T-13) :');

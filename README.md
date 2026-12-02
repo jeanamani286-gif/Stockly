@@ -2,7 +2,7 @@
 
 > Application web de gestion commerciale pour boutique généraliste : produits, stocks, ventes, fournisseurs, utilisateurs et tableau de bord.
 
-Projet transversal, EPSI Bachelor 2 (Licence 2 Informatique). Équipe : un développeur (application, base de données, tests) et un référent réseau (VM Linux, HTTPS, sauvegarde, journaux).
+Projet transversal, EPSI Bachelor 2 (Licence 2 Informatique). Côté développement : application, base de données et tests.
 
 
 ## Objectifs
@@ -99,7 +99,6 @@ Architecture en trois couches : navigateur, backend PHP, base MySQL.
 | Backend | PHP (PDO, requêtes préparées, sessions) |
 | Données | MySQL 8.0.16 ou plus |
 | Développement | WAMP, Git |
-| Hébergement | VM Linux, Apache ou Nginx, HTTPS |
 
 Python et Flask (API d'analyse sur `127.0.0.1:5000`) sont une extension pour F-25 à F-27. Ils ne sont pas dans le MVP.
 
@@ -109,7 +108,7 @@ Exigences non fonctionnelles :
 - **Secrets** : identifiants hors Git, dans `config/config.php` (modèle fourni : `config/config.example.php`).
 - **Intégrité** : transactions SQL, contraintes `CHECK` et clés étrangères, index sur `ventes(date_vente)` et `lignes_vente(variante_id)`.
 - **Performance** : réponse sous 2 secondes pour les opérations courantes (à mesurer).
-- **Journaux** : journal applicatif et journaux du serveur web.
+- **Journaux** : journal applicatif dans `logs/app.log`.
 
 ## Installation sur un PC Windows (développement)
 
@@ -168,32 +167,6 @@ php -S localhost:8000 -t public
 ```
 
 Le site est sur http://localhost:8000.
-
-## Installation sur le serveur Linux
-
-> Prérequis fixés par le développement, à valider sur la VM.
-
-- Ubuntu Server 24.04 LTS, Apache, PHP 8.2 ou plus avec `pdo_mysql` et `mbstring`, MySQL 8.0.16 ou
-  plus.
-- HTTPS, avec redirection depuis HTTP.
-- La racine web est le dossier `public/` : aucun autre dossier ne doit être accessible.
-- Le dossier `logs/` est accessible en écriture au serveur web (`www-data`).
-- `config/config.php` est créé directement sur le serveur, sans le bloc `test`.
-- La base n'est accessible que depuis la VM, avec l'utilisateur aux droits limités.
-- Les postes clients ont accès à Internet (Bootstrap est chargé par CDN).
-
-Depuis le dossier du projet :
-
-```bash
-sudo mysql -e "CREATE DATABASE boutique CHARACTER SET utf8mb4"
-sudo mysql --default-character-set=utf8mb4 boutique < sql/schema.sql
-sudo mysql --default-character-set=utf8mb4 boutique < sql/seed.sql
-cp sql/utilisateur.example.sql sql/utilisateur.sql   # remplacer CHANGE_MOI
-sudo mysql < sql/utilisateur.sql
-cp config/config.example.php config/config.php       # même mot de passe
-sudo mkdir -p logs && sudo chown www-data:www-data logs
-php bin/creer_compte.php
-```
 
 ## Tests
 
@@ -254,13 +227,12 @@ Chaque fonctionnalité est reliée à ses règles, ses tests, son code et son in
 
 | Exig. | Règles | Tests | Code | Infra |
 |---|---|---|---|---|
-| F-01 | RM-12, RM-16 | T-01, T-02 | `src/auth.php`, `public/login.php` | HTTPS (T-27) |
+| F-01 | RM-12, RM-16 | T-01, T-02 | `src/auth.php`, `public/login.php` | — |
 | F-02 | RM-09, RM-12 | T-03, T-04 | Module comptes, table `utilisateurs` | Utilisateur MySQL dédié |
 | F-03 | RM-12 | T-04, T-20 | `exiger_permission()`, tables `roles` et `permissions` | — |
 | F-12 | RM-02, RM-03, RM-06, RM-08 | T-09 à T-13 | `public/api/sales_create.php`, tables `ventes`, `lignes_vente`, `paiements` | — |
 | F-16 | RM-05 | T-16, T-17, T-18 | `public/api/purchase_receive.php`, table `receptions` | — |
-| F-23 | RM-16 | T-02, T-22 | `src/journal.php` | Journaux du serveur web |
-| F-24 | — | T-24 | `manifest` et service worker | HTTPS |
-| Infra | — | T-27, T-28 | — | VM, certificat, sauvegarde |
+| F-23 | RM-16 | T-02, T-22 | `src/journal.php` | — |
+| F-24 | — | T-24 | `manifest` et service worker | — |
 
 Les fonctionnalités F-04, F-14, F-17, F-19 et F-20 n'ont pas encore de test. Elles seront ajoutées au cahier de recette en S2.

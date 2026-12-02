@@ -24,8 +24,9 @@ Préparer un stock de 10 : `UPDATE variantes SET quantite = 10 WHERE id = 1;`
 | 1 | Personne | `appel('sales_create.php', {})` | 401 | | |
 | 2 | Vendeur | `appel('sales_create.php', {mode_paiement: 'especes', taux_taxe: 20, lignes: [{variante_id: 1, quantite: 3}]})` | 201, total TTC 43,2 | T-09 | |
 | 3 | Vendeur | Même appel avec `quantite: 8` | 409, stock insuffisant | T-10 | |
+| 3 bis | Vendeur | `appel('sales_create.php', {mode_paiement: 'carte', lignes: [{variante_id: 1, quantite: 4}, {variante_id: 1, quantite: 4}]})` | 409, stock insuffisant (cumul 8 > 7) | T-11 | |
 
-Après l'appel 2, puis encore après le 3, le stock vaut 7 :
+Après l'appel 2, puis encore après le 3 et le 3 bis, le stock vaut 7 :
 
 ```sql
 SELECT quantite FROM variantes WHERE id = 1;
@@ -58,7 +59,5 @@ Stock de la variante : `SELECT quantite FROM variantes WHERE id = 3;`
 
 ## Limites connues
 
-- Deux lignes de la même variante dont le total dépasse le stock : la base refuse (aucune donnée
-  modifiée), mais la réponse est une erreur 500 au lieu d'un 409. À corriger au lot 2 (T-11).
 - Les données mal formées de la réception ne sont pas encore contrôlées. À corriger au lot 3.
 - Les ventes et les réceptions ne sont pas encore écrites dans le journal (T-22). Lots 2 et 3.

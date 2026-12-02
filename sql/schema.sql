@@ -146,25 +146,6 @@ CREATE TABLE receptions (
   FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id)
 ) ENGINE=InnoDB;
 
-CREATE TABLE previsions (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  variante_id INT NULL,
-  horizon_jours INT NULL,
-  quantite_prevue DECIMAL(10,2) NULL,
-  methode VARCHAR(40) NULL,
-  date_calcul DATETIME DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
-
-CREATE TABLE recommandations (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  variante_id INT NULL,
-  type VARCHAR(30) NULL,
-  quantite_suggeree INT NULL,
-  message VARCHAR(255) NULL,
-  statut ENUM('proposee','validee','rejetee') DEFAULT 'proposee',
-  date_calcul DATETIME DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
-
 INSERT INTO roles (id, nom) VALUES (1, 'administrateur'), (2, 'responsable'), (3, 'vendeur');
 INSERT INTO permissions (code) VALUES ('users.manage'), ('products.manage'), ('stock.manage'),
   ('sales.create'), ('sales.view'), ('purchases.manage'), ('stats.view'), ('ai.use');
