@@ -35,3 +35,17 @@ MySQL est démarré.
 | 18 | Sur la fiche : ajouter la variante « Taille M », puis « taille m » | La première est ajoutée (stock 0), la seconde est refusée | T-08 (en partie) | |
 | 19 | Sur la fiche : désactiver le produit | Badge « Désactivé » sur la fiche et dans la liste, produit conservé | RM-11 | |
 | 20 | Ouvrir `/produit.php?id=999` | « Produit introuvable » (404) | | |
+
+## Stock (responsable ou administrateur)
+
+| N° | Action | Résultat attendu | Test du cahier | OK / KO |
+|---|---|---|---|---|
+| 21 | Accueil du responsable : cliquer sur « Stocks » | Les alertes sont en haut, puis la liste du stock | F-10 | |
+| 22 | Sur une variante à 10 en stock, ajuster `+5` avec le motif « Inventaire » | Stock à 15, un mouvement « ajustement » dans l'historique | F-09, F-08 | |
+| 23 | Sur une variante à 4 en stock, ajuster `-6` | « Stock insuffisant », stock inchangé | T-14 | |
+| 24 | Ajuster `0`, ou sans motif | Message d'erreur, rien n'est enregistré | | |
+| 25 | Ajuster `-3` avec le motif `<b>casse</b>` puis ouvrir « Historique » | Le motif s'affiche tel quel, la variation est `-3` | | |
+| 26 | Variante ramenée à 0 | Badge « Rupture » dans les alertes | T-23 | |
+| 27 | Variante au seuil du produit (ex. 5 pour un seuil de 5) | Badge « Stock faible » dans les alertes | T-23 | |
+| 28 | Connecté en vendeur, ouvrir `/stock.php` | Page « Accès refusé » (403) | RM-12 | |
+| 29 | Rechercher par référence en minuscules | La liste est filtrée, les alertes restent complètes | | |
