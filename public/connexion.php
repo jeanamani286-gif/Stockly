@@ -36,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $titre = 'Connexion ' . strtolower($profils[$profil]);
 $css = 'css/connexion.css';
+$sansBarre = true;
 require dirname(__DIR__) . '/src/vues/entete.php';
 ?>
 <div class="stk-accueil">

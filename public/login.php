@@ -7,6 +7,7 @@ if (utilisateur_courant(db()) !== null) {
 
 $titre = 'Connexion';
 $css = 'css/connexion.css';
+$sansBarre = true;
 require dirname(__DIR__) . '/src/vues/entete.php';
 ?>
 <div class="stk-accueil">

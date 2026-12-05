@@ -1,0 +1,141 @@
+/* Style commun de Stockly : mêmes couleurs que la page de connexion. */
+:root {
+  --stk-bleu: #0a6cff;
+  --stk-bleu-clair: #3d9bff;
+  --stk-texte: #0f1b35;
+  --stk-gris: #6b7a99;
+  --stk-fond: #f3f7fd;
+  --stk-bordure: #dde6f5;
+}
+
+body {
+  background: var(--stk-fond);
+  color: var(--stk-texte);
+}
+
+a {
+  color: var(--stk-bleu);
+}
+
+h1, h2, h3 {
+  color: var(--stk-texte);
+  font-weight: 700;
+}
+
+/* Barre de titre */
+.stk-barre {
+  background: linear-gradient(90deg, var(--stk-bleu-clair), var(--stk-bleu));
+  box-shadow: 0 2px 12px rgba(10, 108, 255, .25);
+}
+.stk-barre .stk-marque {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+  padding: .75rem 0;
+}
+.stk-barre .stk-marque span {
+  opacity: .85;
+}
+
+main.container {
+  max-width: 1100px;
+}
+
+/* Cartes et tableaux */
+.card {
+  border: 0;
+  border-radius: 1.1rem;
+  box-shadow: 0 4px 18px rgba(15, 27, 53, .07);
+}
+
+.table {
+  --bs-table-bg: #fff;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(15, 27, 53, .06);
+}
+.table thead th {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--stk-gris);
+  border-bottom: 1px solid var(--stk-bordure);
+  background: #fff;
+}
+.table td {
+  border-color: #eef3fb;
+}
+
+/* Boutons */
+.btn-primary {
+  background: linear-gradient(90deg, var(--stk-bleu-clair), var(--stk-bleu));
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+.btn-primary:hover, .btn-primary:focus {
+  filter: brightness(1.06);
+}
+.btn-outline-primary {
+  color: var(--stk-bleu);
+  border-color: var(--stk-bleu);
+  border-radius: 999px;
+}
+.btn-outline-primary:hover {
+  background: var(--stk-bleu);
+  border-color: var(--stk-bleu);
+}
+.btn-outline-secondary, .btn-outline-danger, .btn-outline-success {
+  border-radius: 999px;
+}
+
+/* Champs de saisie */
+.form-control, .form-select {
+  border-radius: .7rem;
+  border-color: #d5deee;
+  padding: .55rem .85rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--stk-bleu);
+  box-shadow: 0 0 0 .2rem rgba(10, 108, 255, .18);
+}
+
+/* Messages, badges, listes */
+.alert {
+  border: 0;
+  border-radius: 1rem;
+}
+.badge {
+  border-radius: 999px;
+  font-weight: 600;
+  padding: .45em .75em;
+}
+.list-group {
+  --bs-list-group-border-color: transparent;
+}
+.list-group-item {
+  border: 0;
+  border-radius: .8rem !important;
+  margin-bottom: .5rem;
+  box-shadow: 0 2px 10px rgba(15, 27, 53, .05);
+}
+.list-group-item-action:hover {
+  background: #eef5ff;
+}
+
+/* Petits écrans */
+@media (max-width: 576px) {
+  main.container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .card-body {
+    padding: 1.1rem;
+  }
+  .stk-barre .stk-marque {
+    font-size: 1.1rem;
+  }
+}

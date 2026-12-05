@@ -223,29 +223,49 @@ Le cahier de recette compte 28 tests. Chacun est joué sur un jeu de données fi
 
 ## Traçabilité
 
-Chaque fonctionnalité est reliée à ses règles, ses tests, son code et son infrastructure.
+Chaque fonctionnalité est reliée à ses règles, ses tests, son code et son état. Le détail des tests du cahier est dans [tests/RECETTE.md](tests/RECETTE.md).
 
-| Exig. | Règles | Tests | Code | Infra |
+| Exig. | Règles | Tests | Code | État |
 |---|---|---|---|---|
-| F-01 | RM-12, RM-16 | T-01, T-02 | `src/auth.php`, `public/login.php` | — |
-| F-02 | RM-09, RM-12 | T-03, T-04 | `src/comptes.php`, `src/comptes_gestion.php`, `public/comptes.php` | Utilisateur MySQL dédié |
-| F-03 | RM-12 | T-04, T-20 | `exiger_permission()`, tables `roles` et `permissions`, `public/comptes.php` | — |
-| F-14 | — | Tests automatiques (`test_fournisseurs`) | `src/fournisseurs.php`, `public/fournisseurs.php` | — |
-| F-15 | RM-04 | T-15 | `src/commandes.php`, `public/commandes.php` | — |
-| F-17 | RM-04 | Tests automatiques (`test_commandes`) | `annuler_commande()`, `public/commandes.php` | — |
-| F-05 | RM-01, RM-11 | T-05, T-07 | `src/produits.php`, `public/produits.php`, `public/produit.php` | — |
-| F-06 | — | T-08 | `ajouter_variante()`, `public/produit.php` | — |
-| F-07 | RM-01 | T-06 | `verifier_produit()` | — |
-| F-08 | RM-03 | T-14 | `src/stock.php`, `public/stock.php` (historique) | — |
-| F-09 | RM-03 | T-14 | `ajuster_stock()`, `public/stock.php` | — |
-| F-10 | — | T-23 | `alertes_stock()`, alertes de `public/stock.php` | — |
-| F-11 | RM-08 | T-09 | `public/ventes.php`, `public/js/vente.js` | — |
-| F-12 | RM-02, RM-03, RM-06, RM-08 | T-09 à T-13 | `src/ventes.php`, `public/api/sales_create.php`, tables `ventes`, `lignes_vente`, `paiements` | — |
-| F-13 | RM-07 | T-19 | `lister_ventes()`, `public/ventes_historique.php` | — |
-| F-16 | RM-05 | T-16, T-17, T-18 | `src/receptions.php`, `public/receptions.php`, `public/api/purchase_receive.php`, table `receptions` | — |
-| F-18 | — | T-21 | `src/tableau_bord.php`, `public/tableau_bord.php` | — |
-| F-19 | — | Tests automatiques (`test_tableau_bord`) | `produits_vendus()`, `lister_surstocks()`, `alertes_stock()` | — |
-| F-23 | RM-16 | T-02, T-22 | `src/journal.php` (écrit aussi par `src/ventes.php` et `src/receptions.php`) | — |
-| F-24 | — | T-24 | `manifest` et service worker | — |
+| F-01 | RM-12, RM-16 | T-01, T-02 | `src/auth.php`, `public/login.php`, `public/connexion.php` | Livré |
+| F-02 | RM-09, RM-12 | T-03, T-04 | `src/comptes.php`, `src/comptes_gestion.php`, `public/comptes.php` | Livré |
+| F-03 | RM-12 | T-04, T-20 | `exiger_permission()`, tables `roles` et `permissions`, `public/comptes.php` | Livré (droits par rôle, pas par compte) |
+| F-04 | — | Tests automatiques (`test_produits`) | `creer_categorie()`, `public/categories.php` | Livré |
+| F-05 | RM-01, RM-11 | T-05, T-07 | `src/produits.php`, `public/produits.php`, `public/produit.php` | Livré |
+| F-06 | — | T-08 | `ajouter_variante()`, `public/produit.php` | Livré |
+| F-07 | RM-01 | T-06 | `verifier_produit()` | Livré |
+| F-08 | RM-03 | T-14 | `src/stock.php`, `public/stock.php` | Livré |
+| F-09 | RM-03 | T-14 | `ajuster_stock()`, `public/stock.php` | Livré |
+| F-10 | — | T-23 | `alertes_stock()`, `public/stock.php` | Livré |
+| F-11 | RM-08 | T-09 | `public/ventes.php`, `public/js/vente.js` | Livré |
+| F-12 | RM-02, RM-03, RM-06, RM-08 | T-09 à T-13 | `src/ventes.php`, `public/api/sales_create.php`, tables `ventes`, `lignes_vente`, `paiements` | Livré |
+| F-13 | RM-07 | T-19 | `lister_ventes()`, `public/ventes_historique.php` | Livré |
+| F-14 | — | Tests automatiques (`test_fournisseurs`) | `src/fournisseurs.php`, `public/fournisseurs.php` | Livré (pas de désactivation) |
+| F-15 | RM-04 | T-15 | `src/commandes.php`, `public/commandes.php` | Livré |
+| F-16 | RM-05 | T-16, T-17, T-18 | `src/receptions.php`, `public/receptions.php`, `public/api/purchase_receive.php` | Livré |
+| F-17 | RM-04 | Tests automatiques (`test_commandes`) | `annuler_commande()`, `public/commandes.php` | Livré |
+| F-18 | — | T-21 | `src/tableau_bord.php`, `public/tableau_bord.php` | Livré |
+| F-19 | — | Tests automatiques (`test_tableau_bord`) | `produits_vendus()`, `lister_surstocks()`, `alertes_stock()` | Livré (ruptures, plus et moins vendus, surstocks) |
+| F-20 | RM-15 | — | — | Non livré |
+| F-21 | — | — | — | Non livré (bonus) |
+| F-22 | — | — | — | Non livré (bonus) |
+| F-23 | RM-16 | T-02, T-22 | `src/journal.php`, écrit aussi par `src/ventes.php` et `src/receptions.php` | Livré |
+| F-24 | — | T-24 | `public/manifest.webmanifest`, `public/sw.js`, `src/vues/entete.php` | Livré ; installation sur téléphone à vérifier |
+| F-25 | RM-13 | T-25 | — | Hors MVP (extension) |
+| F-26 | — | — | — | Hors MVP (extension) |
+| F-27 | RM-14 | — | — | Hors MVP (extension) |
+| F-28 | — | T-26 | `src/assistant.php`, `public/assistant.php` | Livré (questions prédéfinies, sans modèle de langage) |
 
-Les fonctionnalités F-04, F-14, F-17 et F-19 sont couvertes par des tests automatiques, mais elles n'ont pas encore de test du cahier de recette. F-20 n'a encore aucun test. Les tests du cahier seront ajoutés en S2.
+Les tests T-27 (HTTPS en ligne) et T-28 (sauvegarde restaurée) se jouent sur la VM et ne sont pas encore faits.
+
+## Limites connues et suite
+
+- **Non livré** : marge estimée (F-20), comparaison de périodes et export CSV (F-21, F-22, bonus), prévisions, recommandations et détection des produits à faible rotation (F-25 à F-27, extension).
+- **Fournisseurs** : pas de désactivation, car elle demanderait une colonne `actif` dans la table.
+- **Surstocks** : le seuil maximal (`seuil_max`) existe en base, mais il n'est pas encore saisissable dans l'interface des produits.
+- **Permissions** : la permission `stock.manage` est prévue au schéma, mais les pages de stock utilisent `products.manage`. À harmoniser.
+- **Sécurité** : pas de limitation des tentatives de connexion, pas d'expiration de session (hors lot 1). Les API de vente et de réception n'ont pas de jeton CSRF : elles reposent sur le cookie `SameSite=Strict`.
+- **À vérifier** : installation sur téléphone (T-24), type MIME du manifest sur le serveur (`application/manifest+json`).
+- **À décider avec l'enseignant** : l'assistant (F-28) est marqué obligatoire dans la liste des fonctionnalités, mais classé en extension dans l'architecture.
+
+La conception et les plans de chaque lot sont dans `docs/superpowers/`.
