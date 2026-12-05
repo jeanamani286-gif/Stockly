@@ -119,3 +119,13 @@ MySQL est démarré.
 | 67 | Mettre un produit à 0 en stock, puis ouvrir le tableau | Le produit apparaît dans « Ruptures » | F-19 | |
 | 68 | Mettre un produit au-dessus de son stock maximum | Il apparaît dans « Surstocks » | F-19 | |
 | 69 | Connecté en vendeur, ouvrir `/tableau_bord.php` | Page « Accès refusé » (403) | RM-12 | |
+
+## Assistant (responsable ou administrateur)
+
+| N° | Action | Résultat attendu | Test du cahier | OK / KO |
+|---|---|---|---|---|
+| 70 | Accueil du responsable : cliquer sur « Assistant » | La page s'ouvre avec la liste des questions comprises | F-28 | |
+| 71 | Demander « Quelles sont les ruptures ? » | La liste des produits à 0 en stock (ou « Aucune rupture ») | F-28 | |
+| 72 | Demander « Quelle est la capitale de la France ? » | « Je ne sais pas répondre à cette question » : aucune réponse inventée | T-26 | |
+| 73 | Demander « <b>test</b> » | Le texte s'affiche tel quel, sans mise en gras | | |
+| 74 | Connecté en vendeur, ouvrir `/assistant.php` | Page « Accès refusé » (403) | RM-12 | |
