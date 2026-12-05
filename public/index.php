@@ -10,6 +10,7 @@ $rubriques = [
     'Produits' => ['products.manage', 'produits.php'],
     'Stocks' => ['stock.manage', 'stock.php'],
     'Fournisseurs' => ['purchases.manage', 'fournisseurs.php'],
+    'Commandes' => ['purchases.manage', 'commandes.php'],
     'Statistiques' => ['stats.view', ''],
     'Comptes' => ['users.manage', 'comptes.php'],
 ];

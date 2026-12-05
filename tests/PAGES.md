@@ -86,3 +86,15 @@ MySQL est démarré.
 | 49 | Créer avec l'e-mail `pas-une-adresse` | « Adresse e-mail invalide », rien n'est ajouté | | |
 | 50 | Modifier le téléphone d'un fournisseur, puis enregistrer | Le nouveau téléphone est affiché | | |
 | 51 | Connecté en vendeur, ouvrir `/fournisseurs.php` | Page « Accès refusé » (403) | RM-12 | |
+
+## Commandes fournisseur (responsable ou administrateur)
+
+| N° | Action | Résultat attendu | Test du cahier | OK / KO |
+|---|---|---|---|---|
+| 52 | Accueil du responsable : cliquer sur « Commandes » | La liste des commandes s'ouvre | F-15 | |
+| 53 | Commander 10 unités d'un article en stock de 10 | Commande « En attente », stock toujours à 10 | T-15 | |
+| 54 | Commander deux fois le même article dans une commande | « Une variante ne peut figurer qu'une fois » | | |
+| 55 | Commander avec une quantité `0` | « Quantité invalide », rien n'est créé | | |
+| 56 | Annuler une commande « En attente » | Elle passe à « Annulée », stock inchangé | F-17 | |
+| 57 | Annuler une seconde fois la même commande | « Seule une commande sans réception peut être annulée » | | |
+| 58 | Connecté en vendeur, ouvrir `/commandes.php` | Page « Accès refusé » (403) | RM-12 | |
