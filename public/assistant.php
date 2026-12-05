@@ -31,12 +31,10 @@ require dirname(__DIR__) . '/src/vues/entete.php';
 
 <div class="card"><div class="card-body">
   <h2 class="h6">Questions que je comprends</h2>
-  <ul class="small mb-0">
-    <li>Quel est le chiffre d'affaires du jour ?</li>
-    <li>Quelles sont les ruptures ?</li>
-    <li>Quels sont les surstocks ?</li>
-    <li>Quel est le produit le plus vendu ce mois-ci ?</li>
-    <li>Quelle est la dernière commande ?</li>
-  </ul>
+  <div class="d-flex flex-wrap gap-2">
+    <?php foreach (questions_possibles() as $exemple): ?>
+      <a class="btn btn-outline-primary btn-sm" href="assistant.php?q=<?= e(urlencode($exemple)) ?>"><?= e($exemple) ?></a>
+    <?php endforeach; ?>
+  </div>
 </div></div>
 <?php require dirname(__DIR__) . '/src/vues/pied.php'; ?>

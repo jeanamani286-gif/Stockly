@@ -1,6 +1,6 @@
 // Service worker : met en cache seulement la coquille statique (styles, icônes, manifest).
 // Les pages PHP et les API ne sont jamais mises en cache : elles dépendent de la session.
-const CACHE = 'stockly-v2';
+const CACHE = 'stockly-v5';
 const COQUILLE = [
   'css/connexion.css',
   'css/stockly.css',

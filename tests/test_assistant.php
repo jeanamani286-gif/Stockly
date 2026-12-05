@@ -51,6 +51,23 @@ if (strpos(repondre($pdo, 'Quelle est la capitale de la France ?'), '36,00') !==
 // Les accents ne comptent pas : « commandé » est reconnu comme « commande ».
 contient(repondre($pdo, 'Quelle est la dernière commandé ?'), 'n° 1', 'accent sur un mot-clé');
 
+// Questions ajoutées.
+contient(repondre($pdo, "Quel est le chiffre d'affaires du mois ?"), 'Ce mois-ci : 36,00', 'chiffre du mois');
+contient(repondre($pdo, "Quel est le chiffre d'affaires d'hier ?"), 'Hier : 0,00', 'chiffre d\'hier');
+contient(repondre($pdo, 'Quel est le produit le moins vendu ?'), 'Café (3 unités)', 'moins vendu');
+contient(repondre($pdo, 'Quelle est la dernière vente ?'), '36,00', 'dernière vente');
+contient(repondre($pdo, 'Quelle est la dernière vente ?'), 'Bruno', 'vendeur de la dernière vente');
+contient(repondre($pdo, 'Combien de produits y a-t-il ?'), '2 produit(s)', 'nombre de produits');
+contient(repondre($pdo, 'Quelle est la valeur du stock ?'), '45,00', 'valeur du stock');
+contient(repondre($pdo, 'Quel est le stock du café ?'), 'Café · Standard : 9', 'stock d\'un produit');
+contient(repondre($pdo, 'Quel est le stock du chocolat ?'), 'Je ne trouve pas', 'produit introuvable');
+contient(repondre($pdo, 'Combien de commandes en attente ?'), '1 commande(s) en attente', 'commandes en attente');
+contient(repondre($pdo, 'Liste des fournisseurs'), 'Grossiste', 'fournisseurs');
+contient(repondre($pdo, 'Aide'), 'stock du café', 'aide');
+contient(repondre($pdo, 'Quels produits sont en stock faible ?'), 'Aucun stock faible', 'aucun stock faible');
+$pdo->exec('UPDATE variantes SET quantite = 1 WHERE id = 1');
+contient(repondre($pdo, 'Quels produits sont en stock faible ?'), 'Café · Standard (1)', 'stock faible');
+
 // Saisies vides ou trop longues.
 contient(repondre($pdo, '   '), 'Posez une question', 'question vide');
 contient(repondre($pdo, str_repeat('a', 201)), 'trop longue', 'question trop longue');

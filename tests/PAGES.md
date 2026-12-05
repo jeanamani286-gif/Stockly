@@ -12,7 +12,7 @@ MySQL est démarré.
 | 1 | Ouvrir `/index.php` sans être connecté | Retour à la page de connexion | | |
 | 2 | Cliquer sur le profil du compte, puis se connecter, pour chaque rôle | Nom et rôle affichés | T-01 | |
 | 2 bis | Cliquer sur « Vendeur » puis se connecter avec un compte administrateur | « Ce compte n'est pas un compte vendeur », pas connecté | T-01 | |
-| 3 | Regarder l'accueil du vendeur | Seule la rubrique « Ventes » | T-04 (en partie) | |
+| 3 | Regarder l'accueil du vendeur | Seules les rubriques « Ventes » et « Historique » | T-04 (en partie) | |
 | 4 | Saisir un mauvais mot de passe | « Identifiants incorrects » | T-02 | |
 | 5 | Ouvrir `logs/app.log` | Ligne `connexion_echec`, aucun mot de passe | T-02, T-22 (en partie) | |
 | 6 | Désactiver un compte (`UPDATE utilisateurs SET actif = 0 WHERE email = '...'`), puis se connecter | « Identifiants incorrects » | T-03 | |
