@@ -12,6 +12,7 @@ $rubriques = [
     'Fournisseurs' => ['purchases.manage', 'fournisseurs.php'],
     'Commandes' => ['purchases.manage', 'commandes.php'],
     'Réceptions' => ['purchases.manage', 'receptions.php'],
+    'Assistant' => ['ai.use', 'assistant.php'],
     'Statistiques' => ['stats.view', 'tableau_bord.php'],
     'Comptes' => ['users.manage', 'comptes.php'],
 ];
