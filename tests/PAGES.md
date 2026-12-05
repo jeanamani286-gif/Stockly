@@ -64,3 +64,14 @@ MySQL est démarré.
 | 37 | Connecté avec un autre vendeur, ouvrir l'historique | Les ventes du premier vendeur n'apparaissent pas | T-19 | |
 | 38 | Connecté en responsable, ouvrir l'historique | Toutes les ventes, filtre par jour possible | F-13 | |
 | 39 | Déconnecter le vendeur dans un autre onglet, puis valider une vente | « Votre session a expiré », rien n'est enregistré | | |
+
+## Comptes (administrateur seulement)
+
+| N° | Action | Résultat attendu | Test du cahier | OK / KO |
+|---|---|---|---|---|
+| 40 | Connecté en responsable, ouvrir `/comptes.php` | Page « Accès refusé » (403) | T-20 | |
+| 41 | Connecté en administrateur, créer un compte vendeur avec un mot de passe de 8 caractères | Le compte apparaît dans la liste | F-02 | |
+| 42 | Créer un compte avec une adresse déjà prise (en majuscules) | « Cette adresse e-mail existe déjà » | T-04 | |
+| 43 | Désactiver un compte, puis essayer de s'y connecter | « Identifiants incorrects » ; réactiver ensuite | T-03 | |
+| 44 | Désactiver le seul administrateur actif (le sien) | « Impossible de désactiver le dernier administrateur actif » | RM-09 | |
+| 45 | Passer un vendeur en responsable, puis se connecter avec lui | Le menu « Produits » et « Stocks » apparaît, « Comptes » reste absent | F-03 | |

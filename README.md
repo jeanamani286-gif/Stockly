@@ -230,7 +230,15 @@ Chaque fonctionnalité est reliée à ses règles, ses tests, son code et son in
 | F-01 | RM-12, RM-16 | T-01, T-02 | `src/auth.php`, `public/login.php` | — |
 | F-02 | RM-09, RM-12 | T-03, T-04 | Module comptes, table `utilisateurs` | Utilisateur MySQL dédié |
 | F-03 | RM-12 | T-04, T-20 | `exiger_permission()`, tables `roles` et `permissions` | — |
-| F-12 | RM-02, RM-03, RM-06, RM-08 | T-09 à T-13 | `public/api/sales_create.php`, tables `ventes`, `lignes_vente`, `paiements` | — |
+| F-05 | RM-01, RM-11 | T-05, T-07 | `src/produits.php`, `public/produits.php`, `public/produit.php` | — |
+| F-06 | — | T-08 | `ajouter_variante()`, `public/produit.php` | — |
+| F-07 | RM-01 | T-06 | `verifier_produit()` | — |
+| F-08 | RM-03 | T-14 | `src/stock.php`, `public/stock.php` (historique) | — |
+| F-09 | RM-03 | T-14 | `ajuster_stock()`, `public/stock.php` | — |
+| F-10 | — | T-23 | `alertes_stock()`, alertes de `public/stock.php` | — |
+| F-11 | RM-08 | T-09 | `public/ventes.php`, `public/js/vente.js` | — |
+| F-12 | RM-02, RM-03, RM-06, RM-08 | T-09 à T-13 | `src/ventes.php`, `public/api/sales_create.php`, tables `ventes`, `lignes_vente`, `paiements` | — |
+| F-13 | RM-07 | T-19 | `lister_ventes()`, `public/ventes_historique.php` | — |
 | F-16 | RM-05 | T-16, T-17, T-18 | `public/api/purchase_receive.php`, table `receptions` | — |
 | F-23 | RM-16 | T-02, T-22 | `src/journal.php` | — |
 | F-24 | — | T-24 | `manifest` et service worker | — |

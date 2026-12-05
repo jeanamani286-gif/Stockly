@@ -11,7 +11,7 @@ $rubriques = [
     'Stocks' => ['stock.manage', 'stock.php'],
     'Fournisseurs' => ['purchases.manage', ''],
     'Statistiques' => ['stats.view', ''],
-    'Comptes' => ['users.manage', ''],
+    'Comptes' => ['users.manage', 'comptes.php'],
 ];
 
 $titre = 'Accueil';

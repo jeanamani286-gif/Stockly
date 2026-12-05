@@ -25,6 +25,8 @@ Préparer un stock de 10 : `UPDATE variantes SET quantite = 10 WHERE id = 1;`
 | 2 | Vendeur | `appel('sales_create.php', {mode_paiement: 'especes', taux_taxe: 20, lignes: [{variante_id: 1, quantite: 3}]})` | 201, total TTC 43,2 | T-09 | |
 | 3 | Vendeur | Même appel avec `quantite: 8` | 409, stock insuffisant | T-10 | |
 | 3 bis | Vendeur | `appel('sales_create.php', {mode_paiement: 'carte', lignes: [{variante_id: 1, quantite: 4}, {variante_id: 1, quantite: 4}]})` | 409, stock insuffisant (cumul 8 > 7) | T-11 | |
+| 3 ter | Vendeur | `appel('sales_create.php', {mode_paiement: 'troc', lignes: [{variante_id: 1, quantite: 1}]})` | 422, données invalides | | |
+| 3 quater | Vendeur | `appel('sales_create.php', {mode_paiement: 'carte', taux_taxe: 150, lignes: [{variante_id: 1, quantite: 1}]})` | 409, taux de taxe entre 0 et 100 | | |
 
 Après l'appel 2, puis encore après le 3 et le 3 bis, le stock vaut 7 :
 
