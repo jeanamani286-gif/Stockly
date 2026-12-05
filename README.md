@@ -228,8 +228,11 @@ Chaque fonctionnalité est reliée à ses règles, ses tests, son code et son in
 | Exig. | Règles | Tests | Code | Infra |
 |---|---|---|---|---|
 | F-01 | RM-12, RM-16 | T-01, T-02 | `src/auth.php`, `public/login.php` | — |
-| F-02 | RM-09, RM-12 | T-03, T-04 | Module comptes, table `utilisateurs` | Utilisateur MySQL dédié |
-| F-03 | RM-12 | T-04, T-20 | `exiger_permission()`, tables `roles` et `permissions` | — |
+| F-02 | RM-09, RM-12 | T-03, T-04 | `src/comptes.php`, `src/comptes_gestion.php`, `public/comptes.php` | Utilisateur MySQL dédié |
+| F-03 | RM-12 | T-04, T-20 | `exiger_permission()`, tables `roles` et `permissions`, `public/comptes.php` | — |
+| F-14 | — | Tests automatiques (`test_fournisseurs`) | `src/fournisseurs.php`, `public/fournisseurs.php` | — |
+| F-15 | RM-04 | T-15 | `src/commandes.php`, `public/commandes.php` | — |
+| F-17 | RM-04 | Tests automatiques (`test_commandes`) | `annuler_commande()`, `public/commandes.php` | — |
 | F-05 | RM-01, RM-11 | T-05, T-07 | `src/produits.php`, `public/produits.php`, `public/produit.php` | — |
 | F-06 | — | T-08 | `ajouter_variante()`, `public/produit.php` | — |
 | F-07 | RM-01 | T-06 | `verifier_produit()` | — |
@@ -239,8 +242,10 @@ Chaque fonctionnalité est reliée à ses règles, ses tests, son code et son in
 | F-11 | RM-08 | T-09 | `public/ventes.php`, `public/js/vente.js` | — |
 | F-12 | RM-02, RM-03, RM-06, RM-08 | T-09 à T-13 | `src/ventes.php`, `public/api/sales_create.php`, tables `ventes`, `lignes_vente`, `paiements` | — |
 | F-13 | RM-07 | T-19 | `lister_ventes()`, `public/ventes_historique.php` | — |
-| F-16 | RM-05 | T-16, T-17, T-18 | `public/api/purchase_receive.php`, table `receptions` | — |
-| F-23 | RM-16 | T-02, T-22 | `src/journal.php` | — |
+| F-16 | RM-05 | T-16, T-17, T-18 | `src/receptions.php`, `public/receptions.php`, `public/api/purchase_receive.php`, table `receptions` | — |
+| F-18 | — | T-21 | `src/tableau_bord.php`, `public/tableau_bord.php` | — |
+| F-19 | — | Tests automatiques (`test_tableau_bord`) | `produits_vendus()`, `lister_surstocks()`, `alertes_stock()` | — |
+| F-23 | RM-16 | T-02, T-22 | `src/journal.php` (écrit aussi par `src/ventes.php` et `src/receptions.php`) | — |
 | F-24 | — | T-24 | `manifest` et service worker | — |
 
-Les fonctionnalités F-04, F-14, F-17, F-19 et F-20 n'ont pas encore de test. Elles seront ajoutées au cahier de recette en S2.
+Les fonctionnalités F-04, F-14, F-17 et F-19 sont couvertes par des tests automatiques, mais elles n'ont pas encore de test du cahier de recette. F-20 n'a encore aucun test. Les tests du cahier seront ajoutés en S2.

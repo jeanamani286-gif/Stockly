@@ -61,5 +61,4 @@ Stock de la variante : `SELECT quantite FROM variantes WHERE id = 3;`
 
 ## Limites connues
 
-- Les données mal formées de la réception ne sont pas encore contrôlées. À corriger au lot 3.
-- Les ventes et les réceptions ne sont pas encore écrites dans le journal (T-22). Lots 2 et 3.
+- Une réception sans liste de quantités, ou dont la commande n'existe pas, répond 409 ou 422 selon le cas : vérifier le message affiché.
