@@ -75,3 +75,14 @@ MySQL est démarré.
 | 43 | Désactiver un compte, puis essayer de s'y connecter | « Identifiants incorrects » ; réactiver ensuite | T-03 | |
 | 44 | Désactiver le seul administrateur actif (le sien) | « Impossible de désactiver le dernier administrateur actif » | RM-09 | |
 | 45 | Passer un vendeur en responsable, puis se connecter avec lui | Le menu « Produits » et « Stocks » apparaît, « Comptes » reste absent | F-03 | |
+
+## Fournisseurs (responsable ou administrateur)
+
+| N° | Action | Résultat attendu | Test du cahier | OK / KO |
+|---|---|---|---|---|
+| 46 | Accueil du responsable : cliquer sur « Fournisseurs » | La liste des fournisseurs s'ouvre | F-14 | |
+| 47 | Créer « Grossiste Démo » avec téléphone et e-mail | Le fournisseur apparaît dans la liste | F-14 | |
+| 48 | Créer « grossiste démo » (autre casse) | « Un fournisseur porte déjà ce nom » | | |
+| 49 | Créer avec l'e-mail `pas-une-adresse` | « Adresse e-mail invalide », rien n'est ajouté | | |
+| 50 | Modifier le téléphone d'un fournisseur, puis enregistrer | Le nouveau téléphone est affiché | | |
+| 51 | Connecté en vendeur, ouvrir `/fournisseurs.php` | Page « Accès refusé » (403) | RM-12 | |

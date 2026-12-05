@@ -9,7 +9,7 @@ $rubriques = [
     'Ventes' => ['sales.create', 'ventes.php'],
     'Produits' => ['products.manage', 'produits.php'],
     'Stocks' => ['stock.manage', 'stock.php'],
-    'Fournisseurs' => ['purchases.manage', ''],
+    'Fournisseurs' => ['purchases.manage', 'fournisseurs.php'],
     'Statistiques' => ['stats.view', ''],
     'Comptes' => ['users.manage', 'comptes.php'],
 ];
