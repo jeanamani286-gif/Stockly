@@ -98,3 +98,13 @@ MySQL est démarré.
 | 56 | Annuler une commande « En attente » | Elle passe à « Annulée », stock inchangé | F-17 | |
 | 57 | Annuler une seconde fois la même commande | « Seule une commande sans réception peut être annulée » | | |
 | 58 | Connecté en vendeur, ouvrir `/commandes.php` | Page « Accès refusé » (403) | RM-12 | |
+
+## Réceptions (responsable ou administrateur)
+
+| N° | Action | Résultat attendu | Test du cahier | OK / KO |
+|---|---|---|---|---|
+| 59 | Commande de 10 unités, réceptionner 4 | « Partiellement reçue », stock +4, reste affiché : 6 | T-16 | |
+| 60 | Réceptionner 7 sur le reste de 6 | « Quantité reçue supérieure au reste à recevoir (6) », stock inchangé | T-17 | |
+| 61 | Réceptionner le reste (6) | « Reçue », stock +6, la commande disparaît de la liste | T-18 | |
+| 62 | Connecté en vendeur, ouvrir `/receptions.php` | Page « Accès refusé » (403) | RM-12 | |
+| 63 | Ouvrir `/ventes_historique.php` après une vente, puis lire le journal | Une ligne `"type":"vente"` sans mot de passe (T-22) | T-22 | |

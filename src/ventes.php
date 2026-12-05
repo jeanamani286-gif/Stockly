@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/journal.php';
+
 /**
  * Enregistre une vente : contrôle du stock, paiement et déduction du stock
  * dans une seule transaction. Les quantités d'une même variante sont cumulées
@@ -70,6 +72,7 @@ function enregistrer_vente($pdo, $vendeurId, $modePaiement, $tauxTaxe, $lignes)
         }
 
         $pdo->commit();
+        journaliser('vente', $vendeurId, ['vente_id' => $venteId, 'total_ttc' => $total]);
         return ['vente_id' => $venteId, 'total_ttc' => $total];
     } catch (Throwable $erreur) {
         if ($pdo->inTransaction()) {

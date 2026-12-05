@@ -2,6 +2,7 @@
 // Vente : stock, cumul par variante, paiement, prix figés (T-09 à T-13).
 require_once __DIR__ . '/outils.php';
 require_once dirname(__DIR__) . '/src/ventes.php';
+putenv('STOCKLY_JOURNAL=' . sys_get_temp_dir() . '/stockly_ventes_test.log');
 
 $pdo = base_test();
 recreer_base($pdo);
