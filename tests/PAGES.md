@@ -108,3 +108,14 @@ MySQL est démarré.
 | 61 | Réceptionner le reste (6) | « Reçue », stock +6, la commande disparaît de la liste | T-18 | |
 | 62 | Connecté en vendeur, ouvrir `/receptions.php` | Page « Accès refusé » (403) | RM-12 | |
 | 63 | Ouvrir `/ventes_historique.php` après une vente, puis lire le journal | Une ligne `"type":"vente"` sans mot de passe (T-22) | T-22 | |
+
+## Tableau de bord (responsable ou administrateur)
+
+| N° | Action | Résultat attendu | Test du cahier | OK / KO |
+|---|---|---|---|---|
+| 64 | Accueil du responsable : cliquer sur « Statistiques » | Le tableau de bord s'ouvre avec le jour et le mois en cours | F-18 | |
+| 65 | Faire trois ventes d'un jour connu (12 €, 24 €, 36 € TTC), puis choisir ce jour | 72,00 € TTC, 3 vente(s), panier moyen 24,00 € | T-21 | |
+| 66 | Choisir une date invalide (saisie manuelle) | « Date invalide » affiché, pas d'erreur | | |
+| 67 | Mettre un produit à 0 en stock, puis ouvrir le tableau | Le produit apparaît dans « Ruptures » | F-19 | |
+| 68 | Mettre un produit au-dessus de son stock maximum | Il apparaît dans « Surstocks » | F-19 | |
+| 69 | Connecté en vendeur, ouvrir `/tableau_bord.php` | Page « Accès refusé » (403) | RM-12 | |
