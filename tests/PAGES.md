@@ -129,3 +129,11 @@ MySQL est démarré.
 | 72 | Demander « Quelle est la capitale de la France ? » | « Je ne sais pas répondre à cette question » : aucune réponse inventée | T-26 | |
 | 73 | Demander « <b>test</b> » | Le texte s'affiche tel quel, sans mise en gras | | |
 | 74 | Connecté en vendeur, ouvrir `/assistant.php` | Page « Accès refusé » (403) | RM-12 | |
+
+## Installation mobile (T-24)
+
+| N° | Action | Résultat attendu | Test du cahier | OK / KO |
+|---|---|---|---|---|
+| 75 | Ouvrir le site sur Chrome (Android) ou Safari (iPhone), en HTTPS sur la VM | Le navigateur propose d'installer l'application | T-24 | |
+| 76 | Installer, puis ouvrir Stockly depuis l'écran d'accueil | L'application s'ouvre sans barre d'adresse, avec l'icône « Stockly » | T-24 | |
+| 77 | Ouvrir les DevTools (F12) > Application > Manifest sur le PC | Le manifest est lu sans erreur, les deux icônes sont listées | T-24 | |
