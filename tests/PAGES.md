@@ -10,8 +10,8 @@ MySQL est démarré.
 | N° | Action | Résultat attendu | Test du cahier | OK / KO |
 |---|---|---|---|---|
 | 1 | Ouvrir `/index.php` sans être connecté | Retour à la page de connexion | | |
-| 2 | Cliquer sur le profil du compte, puis se connecter, pour chaque rôle | Nom et rôle affichés | T-01 | |
-| 2 bis | Cliquer sur « Vendeur » puis se connecter avec un compte administrateur | « Ce compte n'est pas un compte vendeur », pas connecté | T-01 | |
+| 2 | Se connecter avec chaque compte (un administrateur, un responsable, un vendeur) | « Bienvenue » suivi du nom, et le rôle affiché | T-01 | |
+| 2 bis | Saisir un mauvais mot de passe | « Identifiants incorrects », pas connecté | T-02 | |
 | 3 | Regarder l'accueil du vendeur | Seules les rubriques « Ventes » et « Historique » | T-04 (en partie) | |
 | 4 | Saisir un mauvais mot de passe | « Identifiants incorrects » | T-02 | |
 | 5 | Ouvrir `logs/app.log` | Ligne `connexion_echec`, aucun mot de passe | T-02, T-22 (en partie) | |
@@ -124,11 +124,11 @@ MySQL est démarré.
 
 | N° | Action | Résultat attendu | Test du cahier | OK / KO |
 |---|---|---|---|---|
-| 70 | Accueil du responsable : cliquer sur « Assistant » | La page s'ouvre avec la liste des questions comprises | F-28 | |
+| 70 | Ouvrir « Statistiques » : l'assistant est juste sous les indicateurs | La zone « Assistant » s'affiche, avec les questions proposées | F-28 | |
 | 71 | Demander « Quelles sont les ruptures ? » | La liste des produits à 0 en stock (ou « Aucune rupture ») | F-28 | |
 | 72 | Demander « Quelle est la capitale de la France ? » | « Je ne sais pas répondre à cette question » : aucune réponse inventée | T-26 | |
 | 73 | Demander « <b>test</b> » | Le texte s'affiche tel quel, sans mise en gras | | |
-| 74 | Connecté en vendeur, ouvrir `/assistant.php` | Page « Accès refusé » (403) | RM-12 | |
+| 74 | Connecté en vendeur, ouvrir « Statistiques » | Page « Accès refusé » : l'assistant n'est pas visible | RM-12 | |
 
 ## Installation mobile (T-24)
 

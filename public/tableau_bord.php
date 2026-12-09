@@ -2,9 +2,15 @@
 require dirname(__DIR__) . '/src/web.php';
 require dirname(__DIR__) . '/src/stock.php';
 require dirname(__DIR__) . '/src/tableau_bord.php';
+require dirname(__DIR__) . '/src/assistant.php';
 
-exiger_permission('stats.view');
+$utilisateur = exiger_permission('stats.view');
 $pdo = db();
+
+// Assistant, sous les statistiques : visible seulement avec la permission ai.use.
+$peutAssistant = a_permission($pdo, $utilisateur, 'ai.use');
+$questionAssistant = champ($_GET, 'q');
+$reponseAssistant = $peutAssistant && isset($_GET['q']) ? repondre($pdo, $questionAssistant) : '';
 
 $erreur = '';
 $jour = champ($_GET, 'jour') !== '' ? champ($_GET, 'jour') : date('Y-m-d');
@@ -111,4 +117,29 @@ require dirname(__DIR__) . '/src/vues/entete.php';
     </div></div>
   </div>
 </div>
+<?php if ($peutAssistant): ?>
+<section id="assistant" class="mt-4">
+  <h2 class="h5 mb-3">Assistant</h2>
+  <form method="get" action="tableau_bord.php#assistant" class="row g-2 mb-3">
+    <input type="hidden" name="jour" value="<?= e($jour) ?>">
+    <div class="col">
+      <input class="form-control" type="search" name="q" value="<?= e($questionAssistant) ?>" placeholder="Votre question" maxlength="200">
+    </div>
+    <div class="col-auto"><button class="btn btn-primary" type="submit">Demander</button></div>
+  </form>
+
+  <?php if ($reponseAssistant !== ''): ?>
+    <div class="card mb-3"><div class="card-body">
+      <div class="small text-muted">Réponse</div>
+      <div><?= e($reponseAssistant) ?></div>
+    </div></div>
+  <?php endif; ?>
+
+  <div class="d-flex flex-wrap gap-2">
+    <?php foreach (questions_possibles() as $exemple): ?>
+      <a class="btn btn-outline-primary btn-sm" href="tableau_bord.php?q=<?= e(urlencode($exemple)) ?>#assistant"><?= e($exemple) ?></a>
+    <?php endforeach; ?>
+  </div>
+</section>
+<?php endif; ?>
 <?php require dirname(__DIR__) . '/src/vues/pied.php'; ?>

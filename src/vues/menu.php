@@ -20,8 +20,6 @@ function menu_stockly()
             'M4 14v6h16v-6M12 4v11M8 11l4 4 4-4'],
         'Statistiques' => ['stats.view', 'tableau_bord.php', 'Chiffre d\'affaires et meilleures ventes',
             'M3 17l6-6 4 4 8-8M15 7h6v6'],
-        'Assistant' => ['ai.use', 'assistant.php', 'Poser une question sur la boutique',
-            'M4 5h16v11H9l-5 4zM9 10h.01M12 10h.01M15 10h.01'],
         'Comptes' => ['users.manage', 'comptes.php', 'Utilisateurs et rôles',
             'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 3.6-6 8-6s8 2 8 6'],
     ];
