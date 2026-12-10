@@ -2,7 +2,7 @@
 
 > Application web de gestion commerciale pour boutique généraliste : produits, stocks, ventes, fournisseurs, utilisateurs et tableau de bord.
 
-Projet transversal, EPSI Bachelor 2 (Licence 2 Informatique). Équipe : un développeur (application, base de données, tests) et un référent réseau (VM Linux, HTTPS, sauvegarde, journaux).
+Projet transversal, EPSI Bachelor 2 (Licence 2 Informatique). Côté développement : application, base de données et tests.
 
 
 ## Objectifs
@@ -97,33 +97,91 @@ Architecture en trois couches : navigateur, backend PHP, base MySQL.
 |---|---|
 | Interface | HTML, CSS, Bootstrap, JavaScript |
 | Backend | PHP (PDO, requêtes préparées, sessions) |
-| Données | MySQL / MariaDB |
-| Développement | XAMPP, Git |
-| Hébergement | VM Linux, Apache ou Nginx, HTTPS |
+| Données | MySQL 8.0.16 ou plus |
+| Développement | WAMP, Git |
 
 Python et Flask (API d'analyse sur `127.0.0.1:5000`) sont une extension pour F-25 à F-27. Ils ne sont pas dans le MVP.
 
 Exigences non fonctionnelles :
 
 - **Sécurité** : mots de passe hachés, sessions `httponly` et `SameSite`, validation côté serveur.
-- **Secrets** : identifiants hors Git, dans `php/config.php` (modèle fourni : `php/config.example.php`).
+- **Secrets** : identifiants hors Git, dans `config/config.php` (modèle fourni : `config/config.example.php`).
 - **Intégrité** : transactions SQL, contraintes `CHECK` et clés étrangères, index sur `ventes(date_vente)` et `lignes_vente(variante_id)`.
 - **Performance** : réponse sous 2 secondes pour les opérations courantes (à mesurer).
-- **Journaux** : journal applicatif et journaux du serveur web.
+- **Journaux** : journal applicatif dans `logs/app.log`.
 
-## Installation
+## Installation sur un PC Windows (développement)
 
-> À compléter une fois le déploiement sur la VM validé.
+Prérequis : Git, WAMP (MySQL 8.0.16 ou plus, démarré) et PHP 8.2 ou plus en ligne de commande, avec
+`pdo_mysql` et `mbstring`.
 
-```bash
+Les commandes sont à lancer dans PowerShell. Le chemin de `mysql.exe` dépend de la version de MySQL
+installée. Si `root` a un mot de passe, ajouter `-p` après `-u root`.
+
+**1. Récupérer le projet**
+
+```powershell
 git clone <url-du-depot> stockly
 cd stockly
-cp php/config.example.php php/config.php   # puis renseigner les identifiants
 ```
 
-Importer ensuite `sql/schema.sql` dans MySQL, avec un utilisateur dédié aux droits minimaux.
+**2. Créer la base et importer le schéma et les données de démonstration** (une seule fois)
+
+```powershell
+$mysql = "C:\wamp64\bin\mysql\mysql9.1.0\bin\mysql.exe"
+& $mysql -u root -e "CREATE DATABASE boutique CHARACTER SET utf8mb4"
+& $mysql -u root --default-character-set=utf8mb4 boutique -e "source sql/schema.sql"
+& $mysql -u root --default-character-set=utf8mb4 boutique -e "source sql/seed.sql"
+```
+
+**3. Créer l'utilisateur MySQL de l'application**
+
+```powershell
+Copy-Item sql/utilisateur.example.sql sql/utilisateur.sql
+```
+
+Dans `sql/utilisateur.sql`, remplacer `CHANGE_MOI` par un mot de passe, puis :
+
+```powershell
+& $mysql -u root -e "source sql/utilisateur.sql"
+```
+
+**4. Configurer l'application**
+
+```powershell
+Copy-Item config/config.example.php config/config.php
+```
+
+Dans `config/config.php`, mettre le même mot de passe dans `db_pass`.
+
+Ne jamais écrire de mot de passe dans les fichiers `.example` : eux seuls sont envoyés sur GitHub.
+
+**5. Créer le premier compte, puis lancer le site**
+
+```powershell
+php bin/creer_compte.php
+```
+
+```powershell
+php -S localhost:8000 -t public
+```
+
+Le site est sur http://localhost:8000.
 
 ## Tests
+
+Les tests automatiques utilisent la base `boutique_test`, créée au besoin, dont les tables sont
+supprimées à chaque lancement. Ajouter le bloc `test` dans `config/config.php` (voir le modèle),
+puis :
+
+```powershell
+php tests/run.php
+```
+
+Les pages se vérifient à la main avec [tests/PAGES.md](tests/PAGES.md), les API avec
+[tests/API.md](tests/API.md).
+
+### Cahier de recette
 
 Le cahier de recette compte 28 tests. Chacun est joué sur un jeu de données fictives (une dizaine de produits, trois comptes, quelques ventes et une commande).
 
@@ -165,17 +223,49 @@ Le cahier de recette compte 28 tests. Chacun est joué sur un jeu de données fi
 
 ## Traçabilité
 
-Chaque fonctionnalité est reliée à ses règles, ses tests, son code et son infrastructure.
+Chaque fonctionnalité est reliée à ses règles, ses tests, son code et son état. Le détail des tests du cahier est dans [tests/RECETTE.md](tests/RECETTE.md).
 
-| Exig. | Règles | Tests | Code | Infra |
+| Exig. | Règles | Tests | Code | État |
 |---|---|---|---|---|
-| F-01 | RM-12, RM-16 | T-01, T-02 | `bootstrap.php` (login), page de connexion | HTTPS (T-27) |
-| F-02 | RM-09, RM-12 | T-03, T-04 | Module comptes, table `utilisateurs` | Utilisateur MySQL dédié |
-| F-03 | RM-12 | T-04, T-20 | `require_perm()`, tables `roles` et `permissions` | — |
-| F-12 | RM-02, RM-03, RM-06, RM-08 | T-09 à T-13 | `sales_create.php`, tables `ventes`, `lignes_vente`, `paiements` | — |
-| F-16 | RM-05 | T-16, T-17, T-18 | `purchase_receive.php`, table `receptions` | — |
-| F-23 | RM-16 | T-02, T-22 | Fonction de journal | Journaux du serveur web |
-| F-24 | — | T-24 | `manifest` et service worker | HTTPS |
-| Infra | — | T-27, T-28 | — | VM, certificat, sauvegarde |
+| F-01 | RM-12, RM-16 | T-01, T-02 | `src/auth.php`, `public/login.php`, `public/connexion.php` | Livré |
+| F-02 | RM-09, RM-12 | T-03, T-04 | `src/comptes.php`, `src/comptes_gestion.php`, `public/comptes.php` | Livré |
+| F-03 | RM-12 | T-04, T-20 | `exiger_permission()`, tables `roles` et `permissions`, `public/comptes.php` | Livré (droits par rôle, pas par compte) |
+| F-04 | — | Tests automatiques (`test_produits`) | `creer_categorie()`, `public/categories.php` | Livré |
+| F-05 | RM-01, RM-11 | T-05, T-07 | `src/produits.php`, `public/produits.php`, `public/produit.php` | Livré |
+| F-06 | — | T-08 | `ajouter_variante()`, `public/produit.php` | Livré |
+| F-07 | RM-01 | T-06 | `verifier_produit()` | Livré |
+| F-08 | RM-03 | T-14 | `src/stock.php`, `public/stock.php` | Livré |
+| F-09 | RM-03 | T-14 | `ajuster_stock()`, `public/stock.php` | Livré |
+| F-10 | — | T-23 | `alertes_stock()`, `public/stock.php` | Livré |
+| F-11 | RM-08 | T-09 | `public/ventes.php`, `public/js/vente.js` | Livré |
+| F-12 | RM-02, RM-03, RM-06, RM-08 | T-09 à T-13 | `src/ventes.php`, `public/api/sales_create.php`, tables `ventes`, `lignes_vente`, `paiements` | Livré |
+| F-13 | RM-07 | T-19 | `lister_ventes()`, `public/ventes_historique.php` | Livré |
+| F-14 | — | Tests automatiques (`test_fournisseurs`) | `src/fournisseurs.php`, `public/fournisseurs.php` | Livré (pas de désactivation) |
+| F-15 | RM-04 | T-15 | `src/commandes.php`, `public/commandes.php` | Livré |
+| F-16 | RM-05 | T-16, T-17, T-18 | `src/receptions.php`, `public/receptions.php`, `public/api/purchase_receive.php` | Livré |
+| F-17 | RM-04 | Tests automatiques (`test_commandes`) | `annuler_commande()`, `public/commandes.php` | Livré |
+| F-18 | — | T-21 | `src/tableau_bord.php`, `public/tableau_bord.php` | Livré |
+| F-19 | — | Tests automatiques (`test_tableau_bord`) | `produits_vendus()`, `lister_surstocks()`, `alertes_stock()` | Livré (ruptures, plus et moins vendus, surstocks) |
+| F-20 | RM-15 | — | — | Non livré |
+| F-21 | — | — | — | Non livré (bonus) |
+| F-22 | — | — | — | Non livré (bonus) |
+| F-23 | RM-16 | T-02, T-22 | `src/journal.php`, écrit aussi par `src/ventes.php` et `src/receptions.php` | Livré |
+| F-24 | — | T-24 | `public/manifest.webmanifest`, `public/sw.js`, `src/vues/entete.php` | Livré ; installation sur téléphone à vérifier |
+| F-25 | RM-13 | T-25 | — | Hors MVP (extension) |
+| F-26 | — | — | — | Hors MVP (extension) |
+| F-27 | RM-14 | — | — | Hors MVP (extension) |
+| F-28 | — | T-26 | `src/assistant.php`, `public/assistant.php` | Livré (questions prédéfinies, sans modèle de langage) |
 
-Les fonctionnalités F-04, F-14, F-17, F-19 et F-20 n'ont pas encore de test. Elles seront ajoutées au cahier de recette en S2.
+Les tests T-27 (HTTPS en ligne) et T-28 (sauvegarde restaurée) se jouent sur la VM et ne sont pas encore faits.
+
+## Limites connues et suite
+
+- **Non livré** : marge estimée (F-20), comparaison de périodes et export CSV (F-21, F-22, bonus), prévisions, recommandations et détection des produits à faible rotation (F-25 à F-27, extension).
+- **Fournisseurs** : pas de désactivation, car elle demanderait une colonne `actif` dans la table.
+- **Surstocks** : le seuil maximal (`seuil_max`) existe en base, mais il n'est pas encore saisissable dans l'interface des produits.
+- **Permissions** : la permission `stock.manage` est prévue au schéma, mais les pages de stock utilisent `products.manage`. À harmoniser.
+- **Sécurité** : pas de limitation des tentatives de connexion, pas d'expiration de session (hors lot 1). Les API de vente et de réception n'ont pas de jeton CSRF : elles reposent sur le cookie `SameSite=Strict`.
+- **À vérifier** : installation sur téléphone (T-24), type MIME du manifest sur le serveur (`application/manifest+json`).
+- **À décider avec l'enseignant** : l'assistant (F-28) est marqué obligatoire dans la liste des fonctionnalités, mais classé en extension dans l'architecture.
+
+La conception et les plans de chaque lot sont dans `docs/superpowers/`.
