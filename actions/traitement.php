@@ -15,7 +15,7 @@ try {
 
     // Vérification du jeton de sécurité CSRF
     if (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {
-        throw new Exception('Session invalide.');
+        throw new Exception('Session invalide.');   
     }
 
     // Récupération de l'action demandée
@@ -37,6 +37,7 @@ try {
         'delete' => 'suppression.php',
         'supplier' => 'fournisseurs.php',
         'order' => 'commandes.php',
+        'assistant' => 'assistant.php',
     ];
 
     // Vérification de l'existence de l'action

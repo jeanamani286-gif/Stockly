@@ -1879,5 +1879,72 @@
         flex-direction: column;
         align-items: stretch;
     }
+    
+    /* ========================================
+   STOCKLY AI - MENU LATERAL
+======================================== */
 
+nav a.ai-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 14px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #0969df;
+    font-weight: 650;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+nav a.ai-menu:hover {
+    background: #dbeafe;
+    border-color: #93c5fd;
+}
+
+nav a.ai-menu.active {
+    background: #0969df;
+    color: #ffffff;
+    border-color: #0969df;
+}
+
+.ai-menu-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* STOCKLY AI */
+
+.ai-response {
+    margin-top: 24px;
+    padding: 24px;
+    background: #f0f7ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.ai-response h3 {
+    color: #0969df;
+    margin-top: 0;
+}
+
+form[action="?page=assistant"] textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 110px;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font: inherit;
+    resize: vertical;
+    margin: 15px 0;
+}
+
+form[action="?page=assistant"] textarea:focus {
+    outline: none;
+    border-color: #0969df;
+}
 }

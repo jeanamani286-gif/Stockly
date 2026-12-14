@@ -304,7 +304,3 @@ if ($manager) {
 </section>
 
 <?php endif; ?>
-
-<!-- Assistant Stockly -->
-
-<?php require __DIR__ . '/assistant.php'; ?>
