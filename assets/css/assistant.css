@@ -1,0 +1,761 @@
+/* ==========================================
+   STOCKLY AI - VARIABLES ET BASE
+========================================== */
+
+.stockly-ai {
+    --ai-primary: #0969df;
+    --ai-text: #17304e;
+    --ai-muted: #64748b;
+    --ai-border: #e2e8f0;
+    --ai-background: #f8fafc;
+
+    color: var(--ai-text);
+    width: 100%;
+    min-width: 0;
+}
+
+.stockly-ai * {
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   EN-TETE
+========================================== */
+
+.stockly-ai .ai-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--ai-border);
+    border-radius: 16px;
+    position: static;
+}
+
+.ai-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.ai-logo {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background: var(--ai-primary);
+    color: white;
+    border-radius: 15px;
+    font-size: 30px;
+}
+
+.ai-brand h1 {
+    margin: 0 0 4px;
+    font-size: 26px;
+}
+
+.ai-brand p {
+    margin: 0;
+    color: var(--ai-muted);
+    font-size: 14px;
+}
+
+.ai-local {
+    background: #ecfdf5;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   ORGANISATION DE L'INTERFACE
+========================================== */
+
+.stockly-ai .ai-workspace {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ==========================================
+   HISTORIQUE DES CONVERSATIONS
+========================================== */
+
+.stockly-ai .ai-history {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    height: 75vh;
+    min-height: 500px;
+    background: white;
+    border: 1px solid var(--ai-border);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.stockly-ai .ai-new-chat {
+    display: block;
+    background: var(--ai-primary);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 10px;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+.stockly-ai .ai-new-chat:hover {
+    background: #0758bd;
+    color: white;
+}
+
+.ai-history-heading {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ai-muted);
+    margin: 25px 5px 12px;
+}
+
+.ai-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 100px;
+}
+
+.ai-history-empty {
+    font-size: 13px;
+    color: var(--ai-muted);
+    text-align: center;
+    padding: 15px 0;
+}
+
+.ai-history-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 9px;
+    position: relative;
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+.ai-history-item:hover {
+    background: #f1f5f9;
+}
+
+.ai-history-item.is-active {
+    background: #e8f1ff;
+}
+
+.stockly-ai .ai-history-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1;
+    min-width: 0;
+    padding: 12px 8px;
+    color: var(--ai-text);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.ai-history-item.is-active .ai-history-link {
+    color: var(--ai-primary);
+    font-weight: 600;
+}
+
+.ai-history-icon {
+    flex-shrink: 0;
+    font-size: 17px;
+}
+
+.ai-history-title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ai-history-footer {
+    border-top: 1px solid var(--ai-border);
+    padding-top: 15px;
+    margin-top: 20px;
+    color: var(--ai-muted);
+    font-size: 11px;
+}
+
+/* ==========================================
+   MENU DES CONVERSATIONS
+========================================== */
+
+.ai-history-menu {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.ai-history-menu summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 6px 9px;
+    font-size: 22px;
+    color: var(--ai-muted);
+    border-radius: 6px;
+}
+
+.ai-history-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.ai-history-menu summary:hover {
+    background: #dbeafe;
+}
+
+.ai-menu-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 20;
+    min-width: 145px;
+    padding: 5px;
+    background: white;
+    border: 1px solid var(--ai-border);
+    border-radius: 10px;
+    box-shadow: 0 8px 25px #00000015;
+}
+
+.ai-menu-dropdown form {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.stockly-ai .ai-menu-dropdown button {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    margin: 0;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ai-text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.stockly-ai .ai-menu-dropdown button:hover {
+    background: #f1f5f9;
+}
+
+.stockly-ai .ai-menu-dropdown .ai-delete {
+    color: #dc2626;
+}
+
+.stockly-ai .ai-menu-dropdown .ai-delete:hover {
+    background: #fef2f2;
+}
+
+/* ==========================================
+   ESPACE CONVERSATIONNEL
+========================================== */
+
+.stockly-ai .ai-chat {
+    background: white;
+    border: 1px solid var(--ai-border);
+    border-radius: 18px;
+    height: 75vh;
+    min-height: 500px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.ai-chat-heading {
+    padding: 18px 25px;
+    border-bottom: 1px solid var(--ai-border);
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    flex-shrink: 0;
+}
+
+.ai-messages {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    padding: 30px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+    scroll-behavior: smooth;
+}
+
+/* ==========================================
+   ECRAN D'ACCUEIL
+========================================== */
+
+.ai-welcome {
+    max-width: 800px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.ai-welcome-icon {
+    font-size: 48px;
+    color: var(--ai-primary);
+}
+
+.ai-welcome h2 {
+    font-size: 27px;
+    margin: 15px 0 10px;
+}
+
+.ai-welcome p {
+    color: var(--ai-muted);
+    line-height: 1.7;
+}
+
+/* ==========================================
+   SUGGESTIONS DE QUESTIONS
+========================================== */
+
+.ai-suggestions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.stockly-ai .ai-suggestion {
+    background: white;
+    border: 1px solid var(--ai-border);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 0;
+    text-align: left;
+    color: var(--ai-text);
+    cursor: pointer;
+    font: inherit;
+    transition: 0.2s ease;
+}
+
+.stockly-ai .ai-suggestion:hover {
+    background: #eff6ff;
+    border-color: var(--ai-primary);
+    transform: translateY(-2px);
+}
+
+.ai-suggestion strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.ai-suggestion small {
+    color: var(--ai-muted);
+    line-height: 1.5;
+}
+
+/* ==========================================
+   MESSAGES UTILISATEUR ET ASSISTANT
+========================================== */
+
+.ai-message {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.ai-message-user {
+    justify-content: flex-end;
+}
+
+.ai-user-bubble {
+    background: var(--ai-primary);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 18px 18px 4px 18px;
+    max-width: 80%;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ai-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    background: #e8f1ff;
+    color: var(--ai-primary);
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.ai-answer {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.8;
+}
+
+.ai-answer-name {
+    font-weight: 700;
+    color: var(--ai-primary);
+    margin-bottom: 10px;
+}
+
+.ai-answer-content {
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.ai-answer-content h3 {
+    font-size: 19px;
+    margin: 20px 0 8px;
+}
+
+.ai-answer-content h4 {
+    font-size: 16px;
+    margin: 18px 0 8px;
+}
+
+.ai-answer-content strong {
+    font-weight: 700;
+}
+
+.ai-answer-content hr {
+    border: 0;
+    border-top: 1px solid var(--ai-border);
+    margin: 18px 0;
+}
+
+.stockly-ai .ai-copy {
+    background: white;
+    border: 1px solid var(--ai-border);
+    border-radius: 8px;
+    color: var(--ai-muted);
+    padding: 7px 12px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.stockly-ai .ai-copy:hover {
+    background: #eff6ff;
+    color: var(--ai-primary);
+    border-color: var(--ai-primary);
+}
+
+/* ==========================================
+   ZONE DE SAISIE
+========================================== */
+
+.ai-composer {
+    padding: 20px 30px;
+    border-top: 1px solid var(--ai-border);
+    background: white;
+    flex-shrink: 0;
+}
+
+.stockly-ai #ai-form {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+.ai-input-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 12px;
+    background: white;
+}
+
+.ai-input-box:focus-within {
+    border-color: var(--ai-primary);
+    box-shadow: 0 0 0 3px #0969df12;
+}
+
+.stockly-ai .ai-input-box textarea {
+    display: block;
+    width: 100%;
+    min-height: 65px;
+    max-height: 200px;
+    padding: 10px;
+    margin: 0;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    resize: none;
+    background: transparent;
+    font: inherit;
+    color: var(--ai-text);
+}
+
+.ai-input-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px;
+}
+
+.ai-model {
+    font-size: 12px;
+    color: var(--ai-muted);
+}
+
+.stockly-ai .ai-send {
+    background: var(--ai-primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin: 0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.stockly-ai .ai-send:hover {
+    background: #0758bd;
+}
+
+.stockly-ai .ai-send:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.ai-disclaimer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ai-muted);
+    margin: 12px 0 0;
+}
+
+/* ==========================================
+   ANIMATION DE CHARGEMENT
+========================================== */
+
+.ai-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 0;
+    color: var(--ai-muted);
+}
+
+.ai-loading[hidden] {
+    display: none;
+}
+
+.ai-spinner {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border: 3px solid #dbeafe;
+    border-top-color: var(--ai-primary);
+    border-radius: 50%;
+    animation: ai-spin 0.8s linear infinite;
+}
+
+@keyframes ai-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================
+   FENETRE DE RENOMMAGE
+========================================== */
+
+.stockly-ai .ai-dialog {
+    width: min(420px, 90vw);
+    border: 1px solid var(--ai-border);
+    border-radius: 16px;
+    padding: 25px;
+    background: white;
+    color: var(--ai-text);
+    box-shadow: 0 20px 60px #00000025;
+}
+
+.ai-dialog::backdrop {
+    background: #0f172a70;
+}
+
+.ai-dialog form {
+    display: block;
+    margin: 0;
+}
+
+.ai-dialog h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.ai-dialog p {
+    color: var(--ai-muted);
+}
+
+.stockly-ai .ai-dialog input[type="text"] {
+    display: block;
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px;
+    font: inherit;
+}
+
+.ai-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.stockly-ai .ai-cancel {
+    background: #f1f5f9;
+    color: var(--ai-text);
+    border: 1px solid var(--ai-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.stockly-ai .ai-cancel:hover {
+    background: #e2e8f0;
+}
+
+/* ==========================================
+   BARRES DE DEFILEMENT
+========================================== */
+
+.ai-messages,
+.ai-history-list {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.ai-messages::-webkit-scrollbar,
+.ai-history-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ai-messages::-webkit-scrollbar-thumb,
+.ai-history-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.ai-messages::-webkit-scrollbar-track,
+.ai-history-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .stockly-ai .ai-workspace {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .ai-messages {
+        padding: 20px;
+    }
+
+    .ai-composer {
+        padding: 15px;
+    }
+
+    .ai-welcome h2 {
+        font-size: 23px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .stockly-ai .ai-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stockly-ai .ai-history {
+        height: auto;
+        min-height: 0;
+    }
+
+    .ai-history-list {
+        max-height: 250px;
+    }
+
+    .stockly-ai .ai-chat {
+        height: 75vh;
+        min-height: 450px;
+    }
+
+    .ai-suggestions {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-messages {
+        padding: 18px;
+    }
+
+    .ai-composer {
+        padding: 15px;
+    }
+
+    .ai-brand h1 {
+        font-size: 21px;
+    }
+
+    .ai-user-bubble {
+        max-width: 90%;
+    }
+
+    .stockly-ai .ai-header {
+        flex-wrap: wrap;
+    }
+
+    .ai-welcome h2 {
+        font-size: 22px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ai-messages {
+        scroll-behavior: auto;
+    }
+
+    .ai-suggestion {
+        transition: none;
+    }
+
+}
