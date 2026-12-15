@@ -5,6 +5,14 @@ if (!defined('STOCKLY_APP')) {
     exit('Accès refusé.');
 }
 
+// Version automatique du CSS pour éviter
+// les problèmes de cache du navigateur
+$assistantCss = __DIR__ . '/../assets/css/assistant.css';
+
+$assistantCssVersion = is_file($assistantCss)
+    ? filemtime($assistantCss)
+    : 1;
+
 ?>
 
 <!doctype html>
@@ -19,13 +27,17 @@ if (!defined('STOCKLY_APP')) {
 
     <title>Stockly</title>
 
-    <link rel="stylesheet"
-          href="<?= h($base) ?>assets/css/style.css">
+    <link
+        rel="stylesheet"
+        href="<?= h($base) ?>assets/css/style.css"
+    >
 
     <?php if ($page === 'assistant' && $manager): ?>
 
-        <link rel="stylesheet"
-              href="<?= h($base) ?>assets/css/assistant.css?v=1">
+        <link
+            rel="stylesheet"
+            href="<?= h($base) ?>assets/css/assistant.css?v=<?= (int) $assistantCssVersion ?>"
+        >
 
     <?php endif; ?>
 

@@ -38,6 +38,7 @@ try {
         'supplier' => 'fournisseurs.php',
         'order' => 'commandes.php',
         'assistant' => 'assistant.php',
+        'conversation' => 'conversations.php',
     ];
 
     // Vérification de l'existence de l'action

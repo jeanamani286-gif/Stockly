@@ -110,5 +110,121 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
         });
+        /* ==========================================
+   STOCKLY AI - GESTION DES CONVERSATIONS
+========================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const messages = document.getElementById('ai-messages');
+
+    const dialog = document.getElementById('ai-rename-dialog');
+
+    const renameId = document.getElementById('ai-rename-id');
+
+    const renameTitle = document.getElementById('ai-rename-title');
+
+    const cancel = document.getElementById('ai-rename-cancel');
+
+    // Descendre automatiquement au dernier message
+    if (messages) {
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    // Renommer une conversation
+    document.querySelectorAll('.ai-rename')
+        .forEach(button => {
+
+            button.addEventListener('click', () => {
+
+                if (!dialog || !renameId || !renameTitle) {
+                    return;
+                }
+
+                renameId.value = button.dataset.id;
+
+                renameTitle.value = button.dataset.title;
+
+                button.closest('details')
+                    ?.removeAttribute('open');
+
+                dialog.showModal();
+
+                renameTitle.focus();
+
+                renameTitle.select();
+
+            });
+
+        });
+
+    // Fermer la fenêtre de renommage
+    if (cancel && dialog) {
+
+        cancel.addEventListener('click', () => {
+
+            dialog.close();
+
+        });
+
+    }
+
+    // Confirmation avant suppression
+    document.querySelectorAll('.ai-delete-form')
+        .forEach(form => {
+
+            form.addEventListener('submit', event => {
+
+                const confirmation = window.confirm(
+                    'Voulez-vous vraiment supprimer cette discussion ?\n\n' +
+                    'Tous ses messages seront définitivement supprimés.'
+                );
+
+                if (!confirmation) {
+                    event.preventDefault();
+                }
+
+            });
+
+        });
+
+    // Fermer les menus lors d'un clic extérieur
+    document.addEventListener('click', event => {
+
+        document.querySelectorAll('.ai-history-menu[open]')
+            .forEach(menu => {
+
+                if (!menu.contains(event.target)) {
+                    menu.removeAttribute('open');
+                }
+
+            });
+
+    });
+
+    // Un seul menu ouvert à la fois
+    document.querySelectorAll('.ai-history-menu')
+        .forEach(menu => {
+
+            menu.addEventListener('toggle', () => {
+
+                if (!menu.open) {
+                    return;
+                }
+
+                document.querySelectorAll('.ai-history-menu[open]')
+                    .forEach(other => {
+
+                        if (other !== menu) {
+                            other.removeAttribute('open');
+                        }
+
+                    });
+
+            });
+
+        });
+
+});
 
 });

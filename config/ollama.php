@@ -10,5 +10,5 @@ return [
     'model' => 'qwen3:8b',
     'timeout' => 180,
     'temperature' => 0.3,
-    'num_ctx' => 4096
+    'num_ctx' => 8192
 ];

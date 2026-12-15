@@ -11,6 +11,14 @@ if (!$u || !$manager) {
     exit('Accès refusé.');
 }
 
+// Chargement des modules IA
+require_once __DIR__ . '/../includes/ai.php';
+require_once __DIR__ . '/../includes/ai_context.php';
+require_once __DIR__ . '/../includes/ai_history.php';
+
+// Identifiant de l'utilisateur connecté
+$userId = (int) $u['id'];
+
 // Vérification de la question
 $question = $_POST['question'] ?? '';
 
@@ -28,11 +36,32 @@ if (mb_strlen($question) > 1000) {
     throw new Exception('Votre question est trop longue.');
 }
 
-// Chargement des modules IA
-require_once __DIR__ . '/../includes/ai.php';
-require_once __DIR__ . '/../includes/ai_context.php';
+// Récupération de la conversation actuelle
+$conversationId = filter_var(
+    $_POST['conversation_id'] ?? 0,
+    FILTER_VALIDATE_INT
+);
 
-// Récupération des données MySQL
+if ($conversationId === false || $conversationId < 0) {
+    throw new Exception('Conversation invalide.');
+}
+
+// Récupération des échanges précédents
+$historique = [];
+
+if ($conversationId > 0) {
+
+    // Vérification du propriétaire
+    aiGetConversation($conversationId, $userId);
+
+    // Chargement de la mémoire conversationnelle
+    $historique = aiGetContextMessages(
+        $conversationId,
+        $userId
+    );
+}
+
+// Récupération des données métier actualisées
 $contexte = stocklyAIContext();
 
 // Instructions permanentes de Stockly AI
@@ -65,6 +94,20 @@ REGLES OBLIGATOIRES :
 - Ne prétends jamais modifier la base de données.
 - La marge brute ne représente pas le bénéfice net.
 
+MEMOIRE CONVERSATIONNELLE :
+- Tiens compte des échanges précédents.
+- Comprends les références aux produits,
+  employés et fournisseurs déjà mentionnés.
+- Utilise le contexte pour comprendre les questions
+  complémentaires.
+- Ne demande pas de répéter une information
+  déjà disponible dans la conversation.
+- Les anciennes réponses peuvent contenir des erreurs.
+- Les données métier actualisées sont prioritaires
+  sur les anciennes réponses.
+- Si une information a changé, signale-le.
+- Si une référence est ambiguë, demande une précision.
+
 REGLES DE GESTION DES STOCKS :
 - Respecte strictement le champ statut_stock.
 - Ne modifie jamais la classification calculée par MySQL.
@@ -84,27 +127,87 @@ PRESENTATION DES REPONSES :
 - Evite de répéter plusieurs fois les mêmes produits.
 - Présente les problèmes par ordre de priorité.
 - Termine les analyses par des recommandations utiles.
+- Adapte la longueur de la réponse à la question.
 ";
 
-// Préparation des messages
+// Préparation des instructions principales
 $messages = [
     [
         'role' => 'system',
         'content' => $system
-    ],
-    [
-        'role' => 'user',
-        'content' =>
-            "Données métier de Stockly :\n" .
-            json_encode(
-                $contexte,
-                JSON_UNESCAPED_UNICODE |
-                JSON_THROW_ON_ERROR
-            ) .
-            "\n\nQuestion :\n" . $question
     ]
+];
+
+// Ajout des échanges précédents
+foreach ($historique as $message) {
+    $messages[] = $message;
+}
+
+// Ajout des données actualisées et de la question
+$messages[] = [
+    'role' => 'user',
+    'content' =>
+        "Données métier actualisées de Stockly :\n" .
+        json_encode(
+            $contexte,
+            JSON_UNESCAPED_UNICODE |
+            JSON_THROW_ON_ERROR
+        ) .
+        "\n\nQuestion actuelle :\n" . $question
 ];
 
 // Interrogation de Qwen3
 $aiAnswer = stocklyAI($messages);
-$aiQuestion = $question;
+
+// Enregistrement sécurisé dans MySQL
+$db->beginTransaction();
+
+try {
+
+    // Création automatique d'une nouvelle discussion
+    if ($conversationId === 0) {
+
+        $conversationId = aiCreateConversation(
+            $userId,
+            $question
+        );
+
+    }
+
+    // Enregistrement de la question
+    aiSaveMessage(
+        $conversationId,
+        $userId,
+        'user',
+        $question
+    );
+
+    // Enregistrement de la réponse
+    aiSaveMessage(
+        $conversationId,
+        $userId,
+        'assistant',
+        $aiAnswer
+    );
+
+    // Validation des enregistrements
+    $db->commit();
+
+} catch (Throwable $e) {
+
+    if ($db->inTransaction()) {
+        $db->rollBack();
+    }
+
+    throw $e;
+}
+
+// Redirection après enregistrement de la conversation
+header(
+    'Location: ?page=assistant&conversation_id='
+    . $conversationId,
+    true,
+    303
+);
+
+exit;
